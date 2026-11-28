@@ -4,6 +4,9 @@
 //   OPCRM_USER_ID   OnePageCRM user id
 //   OPCRM_API_KEY   OnePageCRM API key
 // Without them it answers 503 and the page falls back to email. No data is stored anywhere else.
+// Optional third secret BREVO_API_KEY (a Brevo API key named biofiling.eu): after the CRM write, one notice with the
+// same summary goes through Brevo (sender orders@biofiling.eu) to Denis Radiuk, Rediet Getnet Temesgen and
+// Anhelina Lavreniuk. Without it, or if Brevo fails, the CRM write still counts and the form still answers ok.
 
 const API = 'https://app.onepagecrm.com/api/v3';
 const INTENTS = { order: 'Order', report: 'Sample report request', question: 'Question' };
@@ -36,6 +39,28 @@ async function crm(env, method, path, body) {
   try { data = await res.json(); } catch (e) { /* throttle answers are plain text */ }
   if (!res.ok) throw new Error('CRM ' + method + ' ' + path.split('?')[0] + ' -> ' + res.status);
   return data;
+}
+
+const NOTICE_TO = [
+  { email: 'denis@soily.world', name: 'Denis Radiuk' },
+  { email: 'rediet@soilyworld.com', name: 'Rediet Getnet Temesgen' },
+  { email: 'anhelina.lavreniuk@soily.world', name: 'Anhelina Lavreniuk' },
+];
+
+async function notify(env, subject, text, replyTo) {
+  if (!env.BREVO_API_KEY) return;
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { email: 'orders@biofiling.eu', name: 'BioFiling' },
+      to: NOTICE_TO,
+      replyTo: { email: replyTo },
+      subject,
+      textContent: text,
+    }),
+  });
+  if (!res.ok) throw new Error('Brevo -> ' + res.status);
 }
 
 export async function onRequestPost({ request, env }) {
@@ -105,6 +130,12 @@ export async function onRequestPost({ request, env }) {
       ? 'Reply to BioFiling order request' + (samples ? ' (' + samples + ' samples)' : '')
       : intent === 'report' ? 'Send BioFiling sample report' : 'Answer BioFiling question').slice(0, 140);
     await crm(env, 'POST', '/actions', { contact_id: contactId, text: actionText, status: 'asap' });
+
+    try {
+      await notify(env, 'biofiling.eu: ' + actionText + ' from ' + email, summary + '\nEmail: ' + email, email);
+    } catch (err) {
+      console.log('notice failed: ' + err.message);
+    }
 
     return json({ ok: true }, 200);
   } catch (err) {
