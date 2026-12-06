@@ -64,7 +64,7 @@
     a.addEventListener('click', function () {
       var w = a.getAttribute('data-where') || '';
       track('cta_click', w);
-      if (window.gtag && a.href && a.href.indexOf('buy.stripe.com') >= 0) {
+      if (window.gtag && a.href && (a.href.indexOf('buy.stripe.com') >= 0 || a.href.indexOf('/api/checkout') >= 0)) {
         window.gtag('event', 'begin_checkout', { page_language: lang, tier: w });
       }
     });
@@ -244,12 +244,17 @@
   // Attribution (6 Dec 2026): Stripe returns client_reference_id (bf_<page language>_<samples>) with the payment, so a payer can be tied to a page language and sample count.
   var refLang = (document.documentElement.lang || 'en').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'en';
   function withRef(url, n) { return url + (url.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent('bf_' + refLang + '_' + n); }
+  var useApi = /(^|.)biofiling.eu$/.test(location.hostname);
+  var testCode = ((location.search.match(/[?&]code=([A-Za-z0-9_-]{4,40})/) || [])[1] || '');
   function update() {
     var n = Math.max(1, Math.min(999, parseInt(input.value, 10) || 1));
     var unit = n <= 3 ? 189 : n <= 5 ? 179 : 169, tier = n <= 3 ? 'tier1' : n <= 5 ? 'tier2' : 'tier3';
     out.textContent = n + ' × €' + unit + ' = €' + (unit * n).toLocaleString('en-US');
     if (note) { note.hidden = n <= 10; note.textContent = n > 10 ? more.replace('{n}', n) : ''; }
-    pay.href = withRef('https://buy.stripe.com/' + (n <= 10 ? L[n] : MORE), n);
+    // Euro-only checkout (6 Dec 2026): on the live site the button opens /api/checkout, which shows the price in euro only and,
+    // if it cannot, sends the buyer to the same Stripe Payment Link as before. Elsewhere (previews) the Payment Link is used directly.
+    pay.href = useApi ? '/api/checkout?n=' + n + '&lang=' + encodeURIComponent(refLang.slice(0, 2)) + (testCode ? '&code=' + encodeURIComponent(testCode) : '')
+                      : withRef('https://buy.stripe.com/' + (n <= 10 ? L[n] : MORE), n);
     pay.setAttribute('data-tier', tier);
     var rows = document.querySelectorAll('table.tiers tr'), idx = n <= 3 ? 0 : n <= 5 ? 1 : 2;
     rows.forEach(function (tr, i) { tr.classList.toggle('best', i === idx); });

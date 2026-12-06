@@ -1,0 +1,98 @@
+// Cloudflare Pages Function: GET /api/checkout?n=<samples>&lang=<en|uk|pl|de>[&code=<promotion code>]
+// Opens a Stripe Checkout page that shows euro only (6 Dec 2026).
+// Why: Stripe Payment Links always show the buyer a converted local currency first (Adaptive Pricing is "Always on"
+// for Payment Links and cannot be switched off), with a conversion fee for the buyer. A Checkout Session can switch it off.
+//
+// Needs ONE secret on the Pages project (Settings > Variables and Secrets), set by the owner himself:
+//   STRIPE_CHECKOUT_KEY   a RESTRICTED key of the Stripe account "BioFiling" (acct_1UcO7pGuE4bZKosg) with only
+//                         Checkout Sessions: Write and Promotion Codes: Read. It can create a payment page and
+//                         nothing else: no refunds, no payouts, no customer data. Revoke it in Stripe with one click.
+// Without the secret, or if Stripe answers with an error, the buyer is sent to the same Payment Link as before,
+// so the pay button never breaks. The answer header X-BF-Checkout says which path was taken.
+
+const PRICE = {
+  t1: 'price_1UcOSvGuE4bZKosgmrLEAGRl', // 1 to 3 samples, EUR 189 per sample, VAT included where it applies
+  t2: 'price_1UcOSwGuE4bZKosg6PXkyK4E', // 4 or 5 samples, EUR 179 per sample
+  t3: 'price_1UcOSxGuE4bZKosg2Iei7XGh', // 6 or more samples, EUR 169 per sample
+};
+
+// The Payment Links the page used before (same table as in site.js): index = number of samples, MORE = 11 and above.
+const LINK = ['', '14A4gz0FF40wcvF8NH3Je03', '28EdR92NN7cI1R15Bv3Je04', '7sYbJ1ewvfJe0MX8NH3Je05', 'eVqbJ13RR2WseDNaVP3Je06',
+  'cNibJ11JJaoU2V5bZT3Je07', '00w14nbkj9kQ2V55Bv3Je08', '8x228r743bsYcvF3tn3Je09', 'fZu6oH3RRaoUbrBd3X3Je0a',
+  '14A9ATbkj9kQ0MXbZT3Je0b', '6oU7sL2NNfJe3Z93tn3Je0c'];
+const MORE = '6oU8wPgED8gM67hbZT3Je0d';
+
+const LANGS = ['en', 'uk', 'pl', 'de'];
+const SITE = 'https://www.biofiling.eu';
+
+function redirect(url, status, note) {
+  return new Response(null, {
+    status,
+    headers: { Location: url, 'Cache-Control': 'no-store', 'X-BF-Checkout': note, 'X-Robots-Tag': 'noindex' },
+  });
+}
+
+async function stripe(env, method, path, params) {
+  const init = { method, headers: { Authorization: 'Bearer ' + env.STRIPE_CHECKOUT_KEY } };
+  let url = 'https://api.stripe.com/v1' + path;
+  if (method === 'GET') url += '?' + params.toString();
+  else { init.headers['Content-Type'] = 'application/x-www-form-urlencoded'; init.body = params.toString(); }
+  const res = await fetch(url, init);
+  let data = null;
+  try { data = await res.json(); } catch (e) { /* not JSON */ }
+  return { ok: res.ok, status: res.status, data };
+}
+
+export async function onRequestGet({ request, env }) {
+  const q = new URL(request.url).searchParams;
+  const n = Math.max(1, Math.min(999, parseInt(q.get('n'), 10) || 1));
+  const lang = LANGS.indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'en';
+  const code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
+  const ref = 'bf_' + lang + '_' + n;
+  const fallback = 'https://buy.stripe.com/' + (n <= 10 ? LINK[n] : MORE) + '?client_reference_id=' + ref;
+
+  if (!env.STRIPE_CHECKOUT_KEY) return redirect(fallback, 302, 'payment-link:no-key');
+
+  try {
+    const p = new URLSearchParams();
+    p.set('mode', 'payment');
+    p.set('line_items[0][price]', n <= 3 ? PRICE.t1 : n <= 5 ? PRICE.t2 : PRICE.t3);
+    p.set('line_items[0][quantity]', String(n));
+    p.set('adaptive_pricing[enabled]', 'false'); // euro only, no converted currency, no conversion fee for the buyer
+    p.set('automatic_tax[enabled]', 'true');
+    p.set('tax_id_collection[enabled]', 'true');
+    p.set('billing_address_collection', 'required');
+    p.set('phone_number_collection[enabled]', 'true');
+    p.set('name_collection[business][enabled]', 'true');
+    p.set('name_collection[business][optional]', 'true');
+    p.set('invoice_creation[enabled]', 'true');
+    p.set('custom_fields[0][key]', 'crops');
+    p.set('custom_fields[0][label][type]', 'custom');
+    p.set('custom_fields[0][label][custom]', 'Crop(s)');
+    p.set('custom_fields[0][type]', 'text');
+    p.set('custom_fields[0][optional]', 'true');
+    p.set('client_reference_id', ref);
+    p.set('metadata[qty]', String(n));
+    p.set('metadata[site]', 'biofiling.eu');
+    p.set('metadata[vat]', 'included');
+    p.set('metadata[lang]', lang);
+    p.set('success_url', SITE + '/thank-you/?session_id={CHECKOUT_SESSION_ID}');
+    p.set('cancel_url', SITE + (lang === 'en' ? '/' : '/' + lang + '/') + '#pricing');
+
+    let note = 'session';
+    if (code) {
+      const g = new URLSearchParams({ code, active: 'true', limit: '1' });
+      const found = await stripe(env, 'GET', '/promotion_codes', g);
+      const promo = found.ok && found.data && found.data.data && found.data.data[0];
+      if (promo) { p.set('discounts[0][promotion_code]', promo.id); note = 'session:code'; }
+      else note = 'session:code-not-found';
+    }
+
+    const made = await stripe(env, 'POST', '/checkout/sessions', p);
+    if (made.ok && made.data && made.data.url) return redirect(made.data.url, 303, note);
+    const why = (made.data && made.data.error && (made.data.error.code || made.data.error.type)) || made.status;
+    return redirect(fallback, 302, 'payment-link:stripe-' + String(why).replace(/[^a-z0-9_-]/gi, '').slice(0, 60));
+  } catch (e) {
+    return redirect(fallback, 302, 'payment-link:error');
+  }
+}
