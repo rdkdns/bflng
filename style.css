@@ -142,6 +142,7 @@ b,strong{font-weight:700}
 /* 3. prices and process */
 .price-grid{display:grid;gap:20px}
 .price-sheet{padding:8px 16px 20px}
+.tier-line{margin:12px 0 10px;font-size:16px;line-height:1.5;color:var(--ink)}
 .tiers{width:100%;border-collapse:collapse;margin:0 0 6px}
 .tiers th,.tiers td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
 .tiers th{font-size:16px;font-weight:600;color:var(--ink)}

@@ -58,6 +58,12 @@ export async function onRequestGet({ request, env }) {
     p.set('mode', 'payment');
     p.set('line_items[0][price]', n <= 3 ? PRICE.t1 : n <= 5 ? PRICE.t2 : PRICE.t3);
     p.set('line_items[0][quantity]', String(n));
+    // Anhelina Lavreniuk, 7 Dec 2026: the buyer can still change the number of samples on the Stripe page until Pay.
+    // Stripe keeps one unit price per line (tiered prices exist only for subscriptions), so the change stays inside the
+    // price step: 1-3 at EUR 189, 4-5 at EUR 179, 6 and more at EUR 169.
+    p.set('line_items[0][adjustable_quantity][enabled]', 'true');
+    p.set('line_items[0][adjustable_quantity][minimum]', n <= 3 ? '1' : n <= 5 ? '4' : '6');
+    p.set('line_items[0][adjustable_quantity][maximum]', n <= 3 ? '3' : n <= 5 ? '5' : '999');
     p.set('adaptive_pricing[enabled]', 'false'); // euro only, no converted currency, no conversion fee for the buyer
     p.set('automatic_tax[enabled]', 'true');
     p.set('tax_id_collection[enabled]', 'true');
