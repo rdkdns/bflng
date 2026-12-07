@@ -10,7 +10,7 @@
 // If the internal notice cannot be sent it answers 502, so the page does the same and no request is lost.
 // A failed acknowledgement to the buyer is only logged; the form still answers ok. No data is stored anywhere.
 
-import { NOTICE_TO, BUYER_REPLY_TO, sendBrevo, buyerLetter } from '../_brevo.js';
+import { NOTICE_TO, BUYER_REPLY_TO, sendBrevo, buyerLetter, buyerLetterHtml } from '../_brevo.js';
 import { LANGS, ackLetterParts } from '../_texts.js';
 
 const INTENTS = { order: 'Order', report: 'Sample report request', question: 'Question' };
@@ -90,6 +90,7 @@ export async function onRequestPost({ request, env }) {
       replyTo: BUYER_REPLY_TO,
       subject: parts.subject,
       text: buyerLetter(parts.t, parts.lines),
+      html: buyerLetterHtml(parts.t, parts.lines, LANGS.indexOf(lang) >= 0 ? lang : 'en'),
       tags: ['bf-request'],
     });
   } catch (err) {

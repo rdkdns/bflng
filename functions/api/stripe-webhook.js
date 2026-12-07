@@ -19,7 +19,7 @@
 // language. 200 when Brevo accepted the buyer's email; 500 when it did not, so Stripe retries (a retry sends the
 // internal notice again; it carries the same Stripe session id). Without a buyer address only the notice goes out.
 
-import { NOTICE_TO, BUYER_REPLY_TO, sendBrevo, buyerLetter } from '../_brevo.js';
+import { NOTICE_TO, BUYER_REPLY_TO, sendBrevo, buyerLetter, buyerLetterHtml } from '../_brevo.js';
 import { paidLetterParts, pickLang } from '../_texts.js';
 
 const TOLERANCE_SECONDS = 300;
@@ -113,6 +113,7 @@ export async function onRequestPost({ request, env }) {
       replyTo: BUYER_REPLY_TO,
       subject: parts.subject,
       text: buyerLetter(parts.t, parts.lines),
+      html: buyerLetterHtml(parts.t, parts.lines, lang),
       tags: ['bf-paid'],
     });
   } catch (err) {
