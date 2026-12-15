@@ -237,9 +237,9 @@
 (function () {
   var box = document.querySelector('.qty-box'); if (!box) return;
   var input = document.getElementById('bfQty'), out = document.getElementById('bfQtyTotal'), pay = document.getElementById('bfQtyPay');
-  var L = ['', '14A4gz0FF40wcvF8NH3Je03', '28EdR92NN7cI1R15Bv3Je04', '7sYbJ1ewvfJe0MX8NH3Je05', 'eVqbJ13RR2WseDNaVP3Je06', 'cNibJ11JJaoU2V5bZT3Je07',
-           '00w14nbkj9kQ2V55Bv3Je08', '8x228r743bsYcvF3tn3Je09', 'fZu6oH3RRaoUbrBd3X3Je0a', '14A9ATbkj9kQ0MXbZT3Je0b', '6oU7sL2NNfJe3Z93tn3Je0c'];
-  var MORE = '6oU8wPgED8gM67hbZT3Je0d';
+  var L = ['', '4gM00jfAzdB62V50hb3Je0e', '6oU3cvfAzaoUgLV2pj3Je0f', 'eVq5kDcon0Ok9jt1lf3Je0g', '00wbJ1conbsYfHR4xr3Je0h', '00w9ATagf54AeDN2pj3Je0i',
+           '00weVd2NN0OkgLV4xr3Je0j', '14A5kDewvgNi3Z94xr3Je0k', 'fZu00j4VV54AcvF8NH3Je0l', '14A8wP887bsY1R1fc53Je0m', 'aFa00j5ZZfJegLVgg93Je0n'];
+  var MORE = '7sY3cv1JJ9kQ53d6Fz3Je0o';
   var note = document.getElementById('bfQtyNote'), more = box.getAttribute('data-more') || '';
   // Attribution (6 Dec 2026): Stripe returns client_reference_id (bf_<page language>_<samples>) with the payment, so a payer can be tied to a page language and sample count.
   var refLang = (document.documentElement.lang || 'en').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'en';

@@ -11,16 +11,16 @@
 // so the pay button never breaks. The answer header X-BF-Checkout says which path was taken.
 
 const PRICE = {
-  t1: 'price_1UcOSvGuE4bZKosgmrLEAGRl', // 1 to 3 samples, EUR 189 per sample, VAT included where it applies
-  t2: 'price_1UcOSwGuE4bZKosg6PXkyK4E', // 4 or 5 samples, EUR 179 per sample
-  t3: 'price_1UcOSxGuE4bZKosg2Iei7XGh', // 6 or more samples, EUR 169 per sample
+  t1: 'price_1UmuWxGuE4bZKosgmZnrb3r3', // 1 to 3 samples, EUR 189 per sample, before VAT (VAT added on top, 15 Dec 2026)
+  t2: 'price_1UmuWxGuE4bZKosgwJtgAtfF', // 4 or 5 samples, EUR 179 per sample
+  t3: 'price_1UmuWyGuE4bZKosgATFDUU8C', // 6 or more samples, EUR 169 per sample
 };
 
 // The Payment Links the page used before (same table as in site.js): index = number of samples, MORE = 11 and above.
-const LINK = ['', '14A4gz0FF40wcvF8NH3Je03', '28EdR92NN7cI1R15Bv3Je04', '7sYbJ1ewvfJe0MX8NH3Je05', 'eVqbJ13RR2WseDNaVP3Je06',
-  'cNibJ11JJaoU2V5bZT3Je07', '00w14nbkj9kQ2V55Bv3Je08', '8x228r743bsYcvF3tn3Je09', 'fZu6oH3RRaoUbrBd3X3Je0a',
-  '14A9ATbkj9kQ0MXbZT3Je0b', '6oU7sL2NNfJe3Z93tn3Je0c'];
-const MORE = '6oU8wPgED8gM67hbZT3Je0d';
+const LINK = ['', '4gM00jfAzdB62V50hb3Je0e', '6oU3cvfAzaoUgLV2pj3Je0f', 'eVq5kDcon0Ok9jt1lf3Je0g', '00wbJ1conbsYfHR4xr3Je0h',
+  '00w9ATagf54AeDN2pj3Je0i', '00weVd2NN0OkgLV4xr3Je0j', '14A5kDewvgNi3Z94xr3Je0k', 'fZu00j4VV54AcvF8NH3Je0l',
+  '14A8wP887bsY1R1fc53Je0m', 'aFa00j5ZZfJegLVgg93Je0n'];
+const MORE = '7sY3cv1JJ9kQ53d6Fz3Je0o';
 
 const LANGS = ['en', 'uk', 'pl', 'de'];
 const SITE = 'https://www.biofiling.eu';
@@ -80,7 +80,7 @@ export async function onRequestGet({ request, env }) {
     p.set('client_reference_id', ref);
     p.set('metadata[qty]', String(n));
     p.set('metadata[site]', 'biofiling.eu');
-    p.set('metadata[vat]', 'included');
+    p.set('metadata[vat]', 'excluded');
     p.set('metadata[lang]', lang);
     p.set('success_url', SITE + '/thank-you/?session_id={CHECKOUT_SESSION_ID}');
     p.set('cancel_url', SITE + (lang === 'en' ? '/' : '/' + lang + '/') + '#pricing');
