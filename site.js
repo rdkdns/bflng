@@ -258,6 +258,9 @@
     pay.setAttribute('data-tier', tier);
     var rows = document.querySelectorAll('table.tiers tr'), idx = n <= 3 ? 0 : n <= 5 ? 1 : 2;
     rows.forEach(function (tr, i) { tr.classList.toggle('best', i === idx); });
+    tierBtns.forEach(function (b, i) { b.classList.toggle('on', i === idx); b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
   }
+  var tierBtns = Array.prototype.slice.call(box.querySelectorAll('.qty-tiers button'));
+  tierBtns.forEach(function (b) { b.addEventListener('click', function () { input.value = b.getAttribute('data-n'); update(); }); });
   input.addEventListener('input', update); update();
 })();
