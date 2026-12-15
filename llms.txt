@@ -11,6 +11,7 @@ Facts (as of 15 December 2026):
 - One real, anonymised report identified 753 species in a single soil sample, 18 of them plant pathogens (14 fungi, 4 bacteria), five of them Fusarium species.
 - How it differs from cheaper soil biology tests: a metabolic test shows how active soil life is, and a culture count counts the microorganisms that grow on a lab plate; neither names which pathogens are present. BioFiling Next reads the DNA of the whole soil community and names every pathogen found, with its quantity and the crops it affects.
 - No sampling kit to wait for: the sample goes in a sterile container from any pharmacy, taken right after ordering.
+- Shipping: the buyer posts the sample one way to the sample collection point named in the order confirmation, by the service the buyer chooses. BioFiling charges nothing for shipping.
 - Published price, no quotation needed; order and pay online. Cancel by e-mail before you send your samples and the full amount paid is refunded.
 - EU Soil Monitoring Law (Directive (EU) 2025/2360) obliges Member States to monitor soils, not farmers to buy tests; BioFiling Next is a tool for crop decisions, not a compliance certificate.
 - Order from: the 27 EU countries, Ukraine, the United Kingdom, Switzerland and Norway.

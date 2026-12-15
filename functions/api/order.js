@@ -60,7 +60,7 @@ export async function onRequestPost({ request, env }) {
     'Type: ' + INTENTS[intent] + (stage === 2 ? ' (details added after a sample-report request)' : '') + '\n' +
     'Samples: ' + (samples || 'not stated') + '\n' +
     'Price shown on the page: ' + (!isPriced ? 'not applicable'
-      : 'EUR ' + unit + ' per sample, EUR ' + samples * unit + ' (VAT included where it applies; shipping extra)') + '\n' +
+      : 'EUR ' + unit + ' per sample, EUR ' + samples * unit + ' (before VAT, VAT added at checkout; buyer posts the samples, BioFiling charges no shipping)') + '\n' +
     'Country: ' + (country || 'not stated') + '\n' +
     'Crops: ' + (crop || 'not stated') + '\n' +
     'Page language: ' + (lang || 'not stated') + '\n' +
