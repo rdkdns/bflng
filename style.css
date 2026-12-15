@@ -616,3 +616,24 @@ fieldset.intent{min-width:0;max-width:100%}
 
 /* Footnote for the proprietary biodiversity norm (Denis Radiuk, 15 Dec 2026) */
 .fn{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--muted);font-style:italic}
+
+/* Three parts of soil fertility, from greenclinicglobal.com/biofiling/ (15 Dec 2026) */
+.fert{background:var(--forest);color:#fff}
+.fert-grid{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+.fert-ring{width:100%;max-width:300px;height:auto}
+.fert-eye{margin:0 0 8px;color:var(--lime);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.fert h2{margin:0 0 12px;color:#fff}
+.fert-lead{margin:0 0 20px;color:rgba(255,255,255,.82);max-width:62ch}
+.fert-list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.fert-list li{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.08)}
+.fert-list b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);font-size:15px}
+.fert-list h3{margin:0;font-size:18px;color:#fff}
+.fert-list p{margin:2px 0 0;color:rgba(255,255,255,.82);font-size:15px}
+.fert-list span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.fert-list .miss{background:var(--lime);color:var(--forest)}
+.fert-list .miss h3,.fert-list .miss p{color:var(--forest)}
+.fert-list .miss b{background:var(--forest);color:#fff}
+.fert-list .miss span{background:var(--forest);color:var(--lime)}
+.fert-end{margin:0;color:rgba(255,255,255,.9)}
+.fert-end strong{color:var(--lime)}
+@media(max-width:800px){.fert-grid{grid-template-columns:1fr;gap:24px}.fert-ring{max-width:190px;margin:0 auto}.fert-list li{grid-template-columns:30px 1fr;padding:12px 14px}.fert-list b{width:30px;height:30px}.fert-list span{grid-column:2;justify-self:start;font-size:11px}}
