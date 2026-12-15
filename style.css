@@ -609,3 +609,16 @@ fieldset.intent{min-width:0;max-width:100%}
 .qty-tiers button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
 .qty-tiers button b{font-size:19px;font-weight:800;color:var(--forest)}
 .qty-tiers button.on{background:var(--lime-tint);border-color:var(--forest);color:var(--forest)}
+
+/* First screen on a light background, logo colours unchanged (Denis Radiuk, 15 Dec 2026: "Light background") */
+.hero{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero h1{color:var(--forest)}
+.hero h1 em{color:#3f7d1f}
+.hero-lead{color:var(--muted)}
+.hero-proof{color:var(--ink)}
+.hero-proof b{color:var(--forest)}
+.hero-easy{background:var(--lime-tint);color:var(--forest)}
+.hero-easy b{color:var(--forest)}
+.hero .rcard{box-shadow:0 10px 30px rgba(20,55,42,.12)}
+.hero .hero-ctas .btn-lime{background:var(--forest);color:#fff}
+.hero .hero-ctas .btn-lime:hover{background:#1f4d3b}
