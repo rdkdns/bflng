@@ -584,3 +584,14 @@ fieldset.intent{min-width:0;max-width:100%}
 @media(max-width:360px){.head-in{gap:8px}.langs{gap:0}.langs a{min-width:36px;padding:0 4px}}
 @media(min-width:701px) and (max-width:1023px){.intent{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1023px){.rcard-stats span,.rcard-stats b{overflow-wrap:anywhere;hyphens:auto}}
+
+/* Farm pictures, sampling photo, GreenClinic LifeScience logo (15 Dec 2026) */
+.crops{padding:28px 0 36px}
+.crop-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.crop-strip{grid-template-columns:repeat(4,1fr);gap:16px}}
+.crop-strip figure{margin:0}
+.crop-strip img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.crop-strip figcaption{margin-top:8px;font-size:14px;font-weight:600;color:var(--forest)}
+.how-photo{display:block;width:100%;max-width:520px;height:auto;border-radius:14px;margin:10px 0 16px}
+.gcls-logo{display:inline-block;margin:0 0 18px}
+.gcls-logo img{display:block;width:220px;height:auto}
