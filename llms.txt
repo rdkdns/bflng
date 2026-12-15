@@ -3,7 +3,7 @@
 > BioFiling Next is a DNA-based soil microbiome analysis by GreenClinic LifeScience for farmers, agronomists and land owners in Europe. It names the fungi, oomycetes and bacteria found in a sample species by species, including plant pathogens and the organisms that suppress them, and gives a written interpretation for the crops the customer names.
 
 Facts (as of 15 December 2026):
-- Price per sample: EUR 189 for 1 to 3 samples, EUR 179 for 4 or 5, EUR 169 for 6 or more. VAT included where it applies. No minimum order. Lower prices can apply to extra-large, industrial-scale batches under agreed conditions.
+- Price per sample: EUR 189 for 1 to 3 samples, EUR 179 for 4 or 5, EUR 169 for 6 or more. Before VAT. No minimum order. Lower prices can apply to extra-large, industrial-scale batches under agreed conditions.
 - BioFiling Next is a product of GreenClinic LifeScience, whose work in ecosystem phytopathology dates back to 2008. BioFiling was developed between 2009 and 2015, tested as a service for three years, and has been on the regular market as a product since 2019. First sold in January 2021, to a 22,000-hectare farm holding. It grew out of a field soil microbiome project on sugar beet, about 120,000 hectares, 2019–2022.
 - Seller: GNerdiX OU (formerly GreenClinic LifeScience Global OU), registry code 12933228, VAT number EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Sales and service contact in Poland: GreenClinic LifeScience, Krakow.
 - What the report contains: pathogenic organisms identified with quantities, the crops each pathogen affects, the antagonist organisms identified, a biodiversity index and a written assessment.
