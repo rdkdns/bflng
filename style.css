@@ -649,3 +649,4 @@ fieldset.intent{min-width:0;max-width:100%}
 /* Tap size on phones: email and phone links at least 24 px high (15 Dec 2026) */
 a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-top:4px;padding-bottom:4px}
 .foot-contact a{min-height:32px;padding:6px 0}
+.fert-link{color:var(--lime);font-weight:700}
