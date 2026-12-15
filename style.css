@@ -622,3 +622,5 @@ fieldset.intent{min-width:0;max-width:100%}
 .hero .rcard{box-shadow:0 10px 30px rgba(20,55,42,.12)}
 .hero .hero-ctas .btn-lime{background:var(--forest);color:#fff}
 .hero .hero-ctas .btn-lime:hover{background:#1f4d3b}
+/* Footnote for the proprietary biodiversity norm (Denis Radiuk, 15 Dec 2026) */
+.fn{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--muted);font-style:italic}
