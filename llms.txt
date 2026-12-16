@@ -15,7 +15,7 @@ Facts (as of 15 December 2026):
 - Published price, no quotation needed; order and pay online. Cancel by e-mail before you send your samples and the full amount paid is refunded.
 - EU Soil Monitoring Law (Directive (EU) 2025/2360) obliges Member States to monitor soils, not farmers to buy tests; BioFiling Next is a tool for crop decisions, not a compliance certificate.
 - Order from: the 27 EU countries, Ukraine, the United Kingdom, Switzerland and Norway.
-- Languages: English, Ukrainian, Polish, German, Spanish, Portuguese, Italian, Greek.
+- Languages: English, Ukrainian, Polish, German, Spanish, Portuguese, Italian, Greek, French.
 
 ## Pages
 - [BioFiling Next soil DNA test: prices, comparison with other soil biology tests, FAQ](https://www.biofiling.eu/)
@@ -26,7 +26,7 @@ Facts (as of 15 December 2026):
 - [PLFA or DNA soil test: what each tells you and what it costs](https://www.biofiling.eu/plfa-or-dna-soil-test/)
 - [Soil biology tests compared: respiration, microBIOMETER, microscopy, PLFA, culture counts, PCR panels and DNA sequencing, what each measures, which name pathogens, published prices read 15 December 2026](https://www.biofiling.eu/soil-biology-test/)
 - [Soil microbiome test cost in the EU, DNA tests compared: published prices of tests you can order online, with dated seller sources](https://www.biofiling.eu/soil-dna-test-prices/)
-- [Polish](https://www.biofiling.eu/pl/), [German](https://www.biofiling.eu/de/), [Ukrainian](https://www.biofiling.eu/uk/), [Spanish](https://www.biofiling.eu/es/), [Portuguese](https://www.biofiling.eu/pt/), [Italian](https://www.biofiling.eu/it/), [Greek](https://www.biofiling.eu/el/)
+- [Polish](https://www.biofiling.eu/pl/), [German](https://www.biofiling.eu/de/), [Ukrainian](https://www.biofiling.eu/uk/), [Spanish](https://www.biofiling.eu/es/), [Portuguese](https://www.biofiling.eu/pt/), [Italian](https://www.biofiling.eu/it/), [Greek](https://www.biofiling.eu/el/), [French](https://www.biofiling.eu/fr/)
 
 - [How to take a soil sample for a DNA test: seven steps](https://www.biofiling.eu/soil-sampling-dna-test/)
 
