@@ -265,3 +265,6 @@
   tierBtns.forEach(function (b) { b.addEventListener('click', function () { input.value = b.getAttribute('data-n'); update(); }); });
   input.addEventListener('input', update); update();
 })();
+// Language dropdown: close when clicking outside or pressing Escape
+document.addEventListener('click',function(e){document.querySelectorAll('.lang-dd[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.lang-dd[open]').forEach(function(d){d.open=false;});});
