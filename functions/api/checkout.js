@@ -25,6 +25,20 @@ const MORE = '7sY3cv1JJ9kQ53d6Fz3Je0o';
 // Every language home of the site; Denis Radiuk's yes 16 Dec 2026 ("You have my yeses for ALL"): back from Stripe returns to the buyer's own language page.
 // Codes arrive only from live language pages (html lang), so planned languages are listed in advance.
 const LANGS = ['en', 'uk', 'pl', 'de', 'es', 'pt', 'it', 'el', 'fr', 'mt', 'ga', 'cy', 'ca', 'eu', 'gl', 'nl', 'hr', 'sl', 'bg', 'ro', 'hu', 'cs', 'sk', 'lt', 'lv', 'et', 'sv', 'da', 'fi', 'nb', 'no'];
+const STRIPE_LOCALE = {
+  en: 'en', pl: 'pl', de: 'de', es: 'es', pt: 'pt', it: 'it', el: 'el', fr: 'fr',
+  mt: 'mt', nl: 'nl', hr: 'hr', sl: 'sl', bg: 'bg', ro: 'ro', hu: 'hu', cs: 'cs',
+  sk: 'sk', lt: 'lt', lv: 'lv', et: 'et', sv: 'sv', da: 'da', fi: 'fi', nb: 'nb', no: 'nb',
+};
+const CROP_LABEL = {
+  en: 'Crop(s)', uk: 'Культура(и)', pl: 'Uprawa(y)', de: 'Kultur(en)', es: 'Cultivo(s)',
+  pt: 'Cultura(s)', it: 'Coltura(e)', el: 'Καλλιέργεια(ες)', fr: 'Culture(s)', nl: 'Gewas(sen)',
+  mt: 'Għelejjel', ga: 'Barr(aí)', cy: 'Cnwd/Cnydau', ca: 'Cultiu(s)', eu: 'Labore(ak)', gl: 'Cultivo(s)',
+  hr: 'Kultura(e)', sl: 'Kultura(e)', bg: 'Култура(и)', ro: 'Cultură(i)', hu: 'Növény(ek)',
+  cs: 'Plodina(y)', sk: 'Plodina(y)', lt: 'Pasėlis(iai)', lv: 'Kultūra(s)', et: 'Kultuur(id)',
+  sv: 'Gröda(or)', da: 'Afgrøde(r)', fi: 'Kasvi(t)', nb: 'Vekst(er)', no: 'Vekst(er)',
+};
+const TY_LANGS = ['uk', 'pl', 'de'];
 const SITE = 'https://www.biofiling.eu';
 
 function redirect(url, status, note) {
@@ -48,7 +62,9 @@ async function stripe(env, method, path, params) {
 export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
   const n = Math.max(1, Math.min(999, parseInt(q.get('n'), 10) || 1));
-  const lang = LANGS.indexOf(q.get('lang')) >= 0 ? q.get('lang') : 'en';
+  const rawLang = (q.get('lang') || 'en').toLowerCase().replace(/[^a-z-]/g, '');
+  const baseLang = rawLang.slice(0, 2);
+  const lang = LANGS.indexOf(rawLang) >= 0 ? rawLang : (LANGS.indexOf(baseLang) >= 0 ? baseLang : 'en');
   const code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
   const ref = 'bf_' + lang + '_' + n;
   const fallback = 'https://buy.stripe.com/' + (n <= 10 ? LINK[n] : MORE) + '?client_reference_id=' + ref;
@@ -58,6 +74,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const p = new URLSearchParams();
     p.set('mode', 'payment');
+    p.set('locale', STRIPE_LOCALE[lang] || 'auto');
     p.set('line_items[0][price]', n <= 3 ? PRICE.t1 : n <= 5 ? PRICE.t2 : PRICE.t3);
     p.set('line_items[0][quantity]', String(n));
     // Anhelina Lavreniuk, 7 Dec 2026: the buyer can still change the number of samples on the Stripe page until Pay.
@@ -76,7 +93,7 @@ export async function onRequestGet({ request, env }) {
     p.set('invoice_creation[enabled]', 'true');
     p.set('custom_fields[0][key]', 'crops');
     p.set('custom_fields[0][label][type]', 'custom');
-    p.set('custom_fields[0][label][custom]', 'Crop(s)');
+    p.set('custom_fields[0][label][custom]', CROP_LABEL[lang] || 'Crop(s)');
     p.set('custom_fields[0][type]', 'text');
     p.set('custom_fields[0][optional]', 'true');
     p.set('client_reference_id', ref);
@@ -84,7 +101,8 @@ export async function onRequestGet({ request, env }) {
     p.set('metadata[site]', 'biofiling.eu');
     p.set('metadata[vat]', 'excluded');
     p.set('metadata[lang]', lang);
-    p.set('success_url', SITE + '/thank-you/?session_id={CHECKOUT_SESSION_ID}');
+    const tyPrefix = TY_LANGS.indexOf(lang) >= 0 ? '/' + lang : '';
+    p.set('success_url', SITE + tyPrefix + '/thank-you/?session_id={CHECKOUT_SESSION_ID}');
     p.set('cancel_url', SITE + (lang === 'en' ? '/' : '/' + lang + '/') + '#pricing');
 
     let note = 'session';

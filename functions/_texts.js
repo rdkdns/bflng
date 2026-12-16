@@ -5,9 +5,7 @@
 //   legal     the seller sentence of the footer of the same pages, plus the contact address of the GNerdiX OÜ block
 //   samples   the label "Number of samples" of the form
 // Greeting and closing words are not on the site; they are the owner's fixed forms (Hello, / Kind regards, and so on).
-// Nothing is translated or written here by hand beyond that. Sentences that contain the word "laboratory" (or its
-// translation) are left out on purpose: the owner's rule is that this word is never added to any text; they stand on the
-// uk, pl and de thank-you pages today (uk steps 1 and 2, pl step 2, de step 2).
+// Nothing is translated or written here by hand beyond that. All thank-you pages use "sample collection point" (never "laboratory").
 
 export const SITE = 'https://www.biofiling.eu';
 export const LANGS = ['en', 'uk', 'pl', 'de'];
@@ -57,7 +55,8 @@ export const TEXTS = {
       subject: 'Дякуємо за замовлення',
       lead: 'Вашу оплату отримано. Ось що буде далі.',
       steps: [
-        // steps 1 and 2 of the page contain the word "laboratory" and are left out (see the note at the top)
+        'Інструкції з відбору. Ми надсилаємо інструкції з відбору та пересилання зразків для вашої місцевості й адресу найближчого пункту прийому зразків.',
+        'Відберіть і надішліть зразок. Без очікування набору: стерильний контейнер для сечі з будь-якої аптеки, 3–12 точок з поля, глибина 3–10 см, пересилання в один бік до найближчого пункту прийому зразків.',
         'Ваш звіт. Ви отримаєте біологічний профіль і оцінку знайдених патогенів для вашої культури. Зазвичай 3–4 тижні від дня отримання зразка, щонайбільше 6; очікувану дату ми підтверджуємо для вашого замовлення.',
       ],
       link: 'Переглянути 7 кроків відбору',
@@ -83,7 +82,7 @@ export const TEXTS = {
       lead: 'Otrzymaliśmy Twoją płatność. Oto co dalej.',
       steps: [
         'Instrukcja pobierania. Wysyłamy instrukcję pobierania i wysyłki próbek dla Twojej lokalizacji oraz adres najbliższego punktu odbioru próbek.',
-        // step 2 of the page contains the word "laboratory" and is left out (see the note at the top)
+        'Pobierz i wyślij próbkę. Bez czekania na zestaw: sterylny pojemnik na mocz z dowolnej apteki, 3–12 punktów z pola, głębokość 3–10 cm, wysyłka w jedną stronę do najbliższego punktu odbioru próbek.',
         'Twój raport. Otrzymasz profil biologiczny i ocenę wykrytych patogenów dla Twojej uprawy. Zwykle 3–4 tygodnie od dnia otrzymania próbki, najwyżej 6; przewidywany termin potwierdzamy dla Twojego zamówienia.',
       ],
       link: 'Zobacz 7 kroków pobierania',
@@ -109,7 +108,7 @@ export const TEXTS = {
       lead: 'Ihre Zahlung ist eingegangen. So geht es weiter.',
       steps: [
         'Anleitung zur Probenahme. Wir senden Ihnen die Anleitung zu Probenahme und Versand für Ihren Standort sowie die Adresse der nächstgelegenen Probenannahmestelle.',
-        // step 2 of the page contains the word "laboratory" and is left out (see the note at the top)
+        'Probe nehmen und versenden. Kein Warten auf ein Probenset: ein steriler Urinbecher aus jeder Apotheke, 3 bis 12 Einstiche pro Feld, 3 bis 10 cm tief, nur hin an die nächstgelegene Probenannahmestelle versendet.',
         'Ihr Bericht. Sie erhalten das biologische Profil und die kulturspezifische Bewertung der gefundenen Erreger. In der Regel 3 bis 4 Wochen ab Eingang Ihrer Probe, höchstens 6; den voraussichtlichen Termin bestätigen wir für Ihre Beauftragung.',
       ],
       link: 'Die 7 Schritte der Probenahme ansehen',
