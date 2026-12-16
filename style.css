@@ -658,11 +658,11 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 .cust-quote figcaption{font-size:14px;color:var(--muted)}
 /* 16 Dec 2026: on phones the order box follows the big prices directly (English home) */
 @media(max-width:700px){
-  html[lang="en"] .price-intro{display:contents}
-  html[lang="en"] .price-grid{display:flex;flex-direction:column}
-  html[lang="en"] .price-intro>*{order:3}
-  html[lang="en"] .price-intro>.band-h{order:0}
-  html[lang="en"] .price-intro>.tiers{order:1}
-  html[lang="en"] .price-intro>.tiers+.pb-rule{order:1}
-  html[lang="en"] .price-sheet{order:2}
+  html:is([lang="en"],[lang="pl"]) .price-intro{display:contents}
+  html:is([lang="en"],[lang="pl"]) .price-grid{display:flex;flex-direction:column}
+  html:is([lang="en"],[lang="pl"]) .price-intro>*{order:3}
+  html:is([lang="en"],[lang="pl"]) .price-intro>.band-h{order:0}
+  html:is([lang="en"],[lang="pl"]) .price-intro>.tiers{order:1}
+  html:is([lang="en"],[lang="pl"]) .price-intro>.tiers+.pb-rule{order:1}
+  html:is([lang="en"],[lang="pl"]) .price-sheet{order:2}
 }
