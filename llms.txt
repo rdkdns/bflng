@@ -22,7 +22,7 @@ Facts (as of 15 December 2026):
 - [A real BioFiling report on one soil sample](https://www.biofiling.eu/sample-report/)
 - [Can you test soil for Fusarium and other pathogens? What a real result shows and the limits of the method](https://www.biofiling.eu/soil-pathogen-test/)
 - [Index scores or named pathogens: two soil DNA tests compared, with dated vendor sources](https://www.biofiling.eu/becrop-test-vs-biofiling/)
-- [How much soil life, or which pathogens: Eurofins SoilLifeMonitor (PLFA) and BioFiling Next compared, with a dated vendor source](https://www.biofiling.eu/eurofins-soil-life-monitor-vs-biofiling/)
+- [How much soil life, or which pathogens: a PLFA test and BioFiling Next compared, with a dated vendor source](https://www.biofiling.eu/eurofins-soil-life-monitor-vs-biofiling/)
 - [PLFA or DNA soil test: what each tells you and what it costs](https://www.biofiling.eu/plfa-or-dna-soil-test/)
 - [Soil biology tests compared: respiration, microBIOMETER, microscopy, PLFA, culture counts, PCR panels and DNA sequencing, what each measures, which name pathogens, published prices read 15 December 2026](https://www.biofiling.eu/soil-biology-test/)
 - [Soil microbiome test cost in the EU, DNA tests compared: published prices of tests you can order online, with dated seller sources](https://www.biofiling.eu/soil-dna-test-prices/)
