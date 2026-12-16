@@ -650,3 +650,9 @@ fieldset.intent{min-width:0;max-width:100%}
 a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-top:4px;padding-bottom:4px}
 .foot-contact a{min-height:32px;padding:6px 0}
 .fert-link{color:var(--lime);font-weight:700}
+
+.lf{color:#6a9c30}
+.cust-quote{margin:0 0 22px;padding:14px 18px;border-left:4px solid #6a9c30;background:var(--paper);border-radius:6px}
+.cust-quote blockquote{margin:0;font-size:17px;line-height:1.5;color:var(--forest)}
+.cust-quote blockquote p{margin:0 0 8px}
+.cust-quote figcaption{font-size:14px;color:var(--muted)}
