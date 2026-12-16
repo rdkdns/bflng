@@ -22,7 +22,9 @@ const LINK = ['', '4gM00jfAzdB62V50hb3Je0e', '6oU3cvfAzaoUgLV2pj3Je0f', 'eVq5kDc
   '14A8wP887bsY1R1fc53Je0m', 'aFa00j5ZZfJegLVgg93Je0n'];
 const MORE = '7sY3cv1JJ9kQ53d6Fz3Je0o';
 
-const LANGS = ['en', 'uk', 'pl', 'de'];
+// Every language home of the site; Denis Radiuk's yes 16 Dec 2026 ("You have my yeses for ALL"): back from Stripe returns to the buyer's own language page.
+// Codes arrive only from live language pages (html lang), so planned languages are listed in advance.
+const LANGS = ['en', 'uk', 'pl', 'de', 'es', 'pt', 'it', 'el', 'fr', 'mt', 'ga', 'cy', 'ca', 'eu', 'gl', 'nl', 'hr', 'sl', 'bg', 'ro', 'hu', 'cs', 'sk', 'lt', 'lv', 'et', 'sv', 'da', 'fi', 'nb', 'no'];
 const SITE = 'https://www.biofiling.eu';
 
 function redirect(url, status, note) {
