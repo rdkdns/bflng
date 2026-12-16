@@ -15,7 +15,7 @@ Facts (as of 16 December 2026):
 - Published price, no quotation needed; order and pay online. Cancel by e-mail before you send your samples and the full amount paid is refunded.
 - EU Soil Monitoring Law (Directive (EU) 2025/2360) obliges Member States to monitor soils, not farmers to buy tests; BioFiling Next is a tool for crop decisions, not a compliance certificate.
 - Order from: the 27 EU countries, Ukraine, the United Kingdom, Switzerland and Norway.
-- Languages: English, Ukrainian, Polish, German, Spanish, Portuguese, Italian, Greek, French, Maltese, Irish, Welsh, Catalan, Basque, Galician, Dutch, Croatian, Slovenian, Bulgarian, Romanian, Hungarian, Czech, Slovak, Lithuanian, Latvian, Estonian, Swedish, Danish, Finnish, Norwegian (30 languages total).
+- Languages: English, Ukrainian, Polish, German, Spanish, Portuguese, Italian, Greek, French, Maltese, Irish, Welsh, Catalan, Basque, Galician, Dutch (16 languages total).
 
 ## Pages
 - [BioFiling Next soil DNA test: prices, comparison with other soil biology tests, FAQ](https://www.biofiling.eu/)
@@ -27,7 +27,7 @@ Facts (as of 16 December 2026):
 - [Soil biology tests compared: respiration, microBIOMETER, microscopy, PLFA, culture counts, PCR panels and DNA sequencing, what each measures, which name pathogens, published prices read 15 December 2026](https://www.biofiling.eu/soil-biology-test/)
 - [Soil microbiome test cost in the EU, DNA tests compared: published prices of tests you can order online, with dated seller sources](https://www.biofiling.eu/soil-dna-test-prices/)
 - [Quanto custa uma análise do microbioma do solo na UE (português): preços publicados de análises de ADN do solo, com fontes datadas](https://www.biofiling.eu/pt/preco-analise-microbiologica-solo/)
-- [Polish](https://www.biofiling.eu/pl/), [German](https://www.biofiling.eu/de/), [Ukrainian](https://www.biofiling.eu/uk/), [Spanish](https://www.biofiling.eu/es/), [Portuguese](https://www.biofiling.eu/pt/), [Italian](https://www.biofiling.eu/it/), [Greek](https://www.biofiling.eu/el/), [French](https://www.biofiling.eu/fr/), [Maltese](https://www.biofiling.eu/mt/), [Irish](https://www.biofiling.eu/ga/), [Welsh](https://www.biofiling.eu/cy/), [Catalan](https://www.biofiling.eu/ca/), [Basque](https://www.biofiling.eu/eu/), [Galician](https://www.biofiling.eu/gl/), [Dutch](https://www.biofiling.eu/nl/), [Croatian](https://www.biofiling.eu/hr/), [Slovenian](https://www.biofiling.eu/sl/), [Bulgarian](https://www.biofiling.eu/bg/), [Romanian](https://www.biofiling.eu/ro/), [Hungarian](https://www.biofiling.eu/hu/), [Czech](https://www.biofiling.eu/cs/), [Slovak](https://www.biofiling.eu/sk/), [Lithuanian](https://www.biofiling.eu/lt/), [Latvian](https://www.biofiling.eu/lv/), [Estonian](https://www.biofiling.eu/et/), [Swedish](https://www.biofiling.eu/sv/), [Danish](https://www.biofiling.eu/da/), [Finnish](https://www.biofiling.eu/fi/), [Norwegian](https://www.biofiling.eu/nb/)
+- [Polish](https://www.biofiling.eu/pl/), [German](https://www.biofiling.eu/de/), [Ukrainian](https://www.biofiling.eu/uk/), [Spanish](https://www.biofiling.eu/es/), [Portuguese](https://www.biofiling.eu/pt/), [Italian](https://www.biofiling.eu/it/), [Greek](https://www.biofiling.eu/el/), [French](https://www.biofiling.eu/fr/), [Maltese](https://www.biofiling.eu/mt/), [Irish](https://www.biofiling.eu/ga/), [Welsh](https://www.biofiling.eu/cy/), [Catalan](https://www.biofiling.eu/ca/), [Basque](https://www.biofiling.eu/eu/), [Galician](https://www.biofiling.eu/gl/), [Dutch](https://www.biofiling.eu/nl/)
 
 - [How to take a soil sample for a DNA test: seven steps](https://www.biofiling.eu/soil-sampling-dna-test/)
 
@@ -49,18 +49,3 @@ Facts (as of 16 December 2026):
 - Français (https://www.biofiling.eu/fr/): Analyse biologique et ADN du sol (FR/BE/CH) — maladies telluriques (fusariose, verticilliose, rhizoctone), antagonistes et avis écrit. 189 / 179 / 169 € HT.
 - Nederlands (https://www.biofiling.eu/nl/): Bodemleven meten met DNA (NL/BE) — bodemschimmels en bacteriën (Fusarium, Verticillium, Rhizoctonia), nuttige antagonisten en advies. € 189 / € 179 / € 169 excl. btw.
 - Malti / Gaeilge / Cymraeg / Català / Euskara / Galego: https://www.biofiling.eu/mt/ | /ga/ | /cy/ | /ca/ | /eu/ | /gl/ — €189 (1–3), €179 (4–5), €169 (6+) excl. VAT.
-- Hrvatski (https://www.biofiling.eu/hr/): Mikrobiološka analiza tla DNA i mikrobioma tla — fuzarioza, verticilijsko venuće, rizoktonija, korisni antagonisti i pisani zaključak. 189 / 179 / 169 € bez PDV-a.
-- Slovenščina (https://www.biofiling.eu/sl/): Mikrobiološka in DNK analiza tal — fuzarioza, verticilijska uvelost hmelja in zelenjave, koristne glive in pisni zaključek. 189 / 179 / 169 € brez DDV.
-- Български (https://www.biofiling.eu/bg/): ДНК анализ на почвата и почвени патогени — фузариум, вертицилиум, триходерма и писмено заключение. 189 / 179 / 169 € без ДДС.
-- Română (https://www.biofiling.eu/ro/): Analiza microbiologică a solului prin ADN — fuzarioză, verticilioză, Trichoderma, sănătatea solului și concluzie scrisă. 189 / 179 / 169 € fără TVA.
-- Magyar (https://www.biofiling.eu/hu/): Talaj mikrobiom DNS vizsgálat (HU / SK) — fuzáriumos és verticilliumos hervadás, Trichoderma, talajuntság és írásos szakvélemény. 189 / 179 / 169 € nettó (+ ÁFA).
-- Čeština (https://www.biofiling.eu/cs/): DNA analýza mikrobiomu půdy — fuzarióza, verticiliové vadnutí řepky a jahodníku, Trichoderma a písemný závěr. 189 / 179 / 169 € bez DPH.
-- Slovenčina (https://www.biofiling.eu/sk/): DNA analýza mikrobiómu pôdy — fuzarióza pšenice a kukurice, verticíliové vädnutie, Trichoderma a písomný záver. 189 / 179 / 169 € bez DPH.
-- Lietuvių (https://www.biofiling.eu/lt/): Dirvožemio mikrobiomo DNR tyrimas — grūdų fuzariozė, rapsų verticiliozė, Trichoderma ir rašytinė išvada. 189 / 179 / 169 € be PVM.
-- Latviešu (https://www.biofiling.eu/lv/): Augsnes mikrobioma DNS analīze — fuzarioze, sakņu puve, Trihoderma un rakstisks slēdziens. 189 / 179 / 169 € bez PVN.
-- Eesti (https://www.biofiling.eu/et/): Mulla mikrobioomi DNA analüüs — fusarioos, juuremädanik, Trichoderma ja kirjalik kokkuvõte. 189 / 179 / 169 € käibemaksuta.
-- Svenska (https://www.biofiling.eu/sv/): DNA-analys av jordmikrobiom — jordburna sjukdomar, Fusarium, kransmögel i raps, Trichoderma och skriftligt utlåtande. 189 / 179 / 169 € exkl. moms.
-- Dansk (https://www.biofiling.eu/da/): DNA-analyse af jordmikrobiom — jordbårne sygdomme, Fusarium, kransskimmel i raps og jordbær, Trichoderma. 189 / 179 / 169 € ekskl. moms.
-- Suomi (https://www.biofiling.eu/fi/): Maan mikrobiomin DNA-analyysi — punahome (Fusarium), lakastumistauti, Trichoderma ja kirjallinen arvio. 189 / 179 / 169 € alv 0 %.
-- Norsk (https://www.biofiling.eu/nb/): DNA-analyse av jordmikrobiom — Fusarium i korn, kransskimmel i jordbær og raps, Trichoderma og skriftlig vurdering. 189 / 179 / 169 € eks. mva.
-- [2026 European Soil DNA & Biology Test Benchmark](https://www.biofiling.eu/eu-soil-dna-test-benchmark-2026/)
