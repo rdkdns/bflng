@@ -656,3 +656,13 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 .cust-quote blockquote{margin:0;font-size:17px;line-height:1.5;color:var(--forest)}
 .cust-quote blockquote p{margin:0 0 8px}
 .cust-quote figcaption{font-size:14px;color:var(--muted)}
+/* 16 Dec 2026: on phones the order box follows the big prices directly (English home) */
+@media(max-width:700px){
+  html[lang="en"] .price-intro{display:contents}
+  html[lang="en"] .price-grid{display:flex;flex-direction:column}
+  html[lang="en"] .price-intro>*{order:3}
+  html[lang="en"] .price-intro>.band-h{order:0}
+  html[lang="en"] .price-intro>.tiers{order:1}
+  html[lang="en"] .price-intro>.tiers+.pb-rule{order:1}
+  html[lang="en"] .price-sheet{order:2}
+}
