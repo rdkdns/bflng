@@ -1,10 +1,10 @@
 # BioFiling
 
-> BioFiling Next is a DNA-based soil microbiome analysis by GreenClinic LifeScience for farmers, agronomists and land owners in Europe. It names the fungi, oomycetes and bacteria found in a sample species by species, including plant pathogens and the organisms that suppress them, and gives a written interpretation for the crops the customer names.
+> BioFiling Next is the biological soil test that names what threatens your crop, what protects it, and what to do before you sow. A digital, DNA-based analysis of your soil microbiome, with a written conclusion for your crop. By GreenClinic LifeScience for farmers, agronomists and land owners in Europe. It names the fungi, oomycetes and bacteria found in a sample species by species, including plant pathogens and the organisms that suppress them, and gives a written interpretation for the crops the customer names.
 
 Facts (as of 16 December 2026):
 - Price per sample: EUR 189 for 1 to 3 samples, EUR 179 for 4 or 5, EUR 169 for 6 or more. Before VAT. No minimum order. Lower prices can apply to extra-large, industrial-scale batches under agreed conditions.
-- BioFiling Next is a digital soil DNA analysis service by GreenClinic LifeScience, whose work in ecosystem phytopathology dates back to 2008. BioFiling was developed between 2009 and 2015, tested as a service for three years, and has been on the regular market as a service since 2019. First sold in January 2021, to a 22,000-hectare farm holding. It grew out of a field soil microbiome project on sugar beet, about 120,000 hectares, 2019–2022.
+- BioFiling Next is a biological soil test, a digital, DNA-based service by GreenClinic LifeScience, whose work in ecosystem phytopathology dates back to 2008. BioFiling was developed between 2009 and 2015, tested as a service for three years, and has been on the regular market as a service since 2019. First sold in January 2021, to a 22,000-hectare farm holding. It grew out of a field soil microbiome project on sugar beet, about 120,000 hectares, 2019–2022.
 - Seller: GNerdiX OU (formerly GreenClinic LifeScience Global OU), registry code 12933228, VAT number EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Sales and service contact in Poland: GreenClinic LifeScience, Krakow.
 - What the report contains (via DNA metabarcoding and metagenomics): every fungal, oomycete and bacterial pathogen identified by species with quantities and the crops each pathogen threatens; the suppressing antagonist organisms (such as Trichoderma) by species and quantity; organic-matter decomposers; main bacterial groups and their roles in nitrogen and phosphorus cycling; fungi-to-bacteria balance; a biodiversity index; and a written agronomic conclusion on what to watch and which biologicals fit the field.
 - What it is not: it does not measure nutrients (NPK) or other chemical and physical soil properties. Detecting an organism in soil does not by itself establish active plant disease.
@@ -18,7 +18,7 @@ Facts (as of 16 December 2026):
 - Languages: English, Ukrainian, Polish, German, Spanish, Portuguese, Italian, Greek, French, Maltese, Irish, Welsh, Catalan, Basque, Galician, Dutch, Croatian, Slovenian, Bulgarian, Romanian, Hungarian, Czech, Slovak, Lithuanian, Latvian, Estonian, Swedish, Danish, Finnish, Norwegian (30 languages total).
 
 ## Pages
-- [BioFiling Next soil DNA test: prices, comparison with other soil biology tests, FAQ](https://www.biofiling.eu/)
+- [BioFiling Next biological soil test: prices, comparison with other soil biology tests, FAQ](https://www.biofiling.eu/)
 - [A real BioFiling report on one soil sample](https://www.biofiling.eu/sample-report/)
 - [Can you test soil for Fusarium and other pathogens? What a real soil DNA report shows](https://www.biofiling.eu/soil-pathogen-test/)
 - [Index scores or named pathogens: two soil DNA tests compared, with dated vendor sources](https://www.biofiling.eu/becrop-test-vs-biofiling/)

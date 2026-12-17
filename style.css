@@ -679,3 +679,8 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
   html:is([lang="en"],[lang="pl"]) .price-intro>.tiers+.pb-rule{order:1}
   html:is([lang="en"],[lang="pl"]) .price-sheet{order:2}
 }
+
+/* 17 Dec 2026: the headline is the full definition, so it is set smaller */
+.hero h1#headline{font-size:27px;line-height:1.18;letter-spacing:-.02em}
+@media(min-width:1024px){.hero h1#headline{font-size:40px;line-height:1.14}}
+.rep-def{font-size:18px;line-height:1.5;color:var(--forest);margin:0 0 14px}
