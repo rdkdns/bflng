@@ -213,7 +213,7 @@ b,strong{font-weight:700}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--muted);margin:2px 0 16px}
 .consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--forest);flex:none}
 .order-sheet .btn[type="submit"]{margin-top:2px}
-#order-form:not([data-intent="order"]) .f-order,#order-form:not([data-intent="question"]) .f-question{display:none}
+#order-form:not([data-intent="report"]) .f-report,#order-form:not([data-intent="order"]) .f-order,#order-form:not([data-intent="question"]) .f-question{display:none}
 #order-form .l-report,#order-form .l-order,#order-form .l-question{display:none}
 #order-form[data-intent="report"] .l-report,#order-form[data-intent="order"] .l-order,#order-form[data-intent="question"] .l-question{display:inline}
 #order-form.is-sending button{opacity:.6}
