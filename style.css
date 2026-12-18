@@ -684,3 +684,11 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 .hero h1#headline{font-size:27px;line-height:1.18;letter-spacing:-.02em}
 @media(min-width:1024px){.hero h1#headline{font-size:40px;line-height:1.14}}
 .rep-def{font-size:18px;line-height:1.5;color:var(--forest);margin:0 0 14px}
+
+/* 18 Dec 2026, Denis Radiuk ("B, big €169"): the lowest price stands first and big on the first screen */
+.hero-proof.pb{margin-top:10px}
+.pb .pn{font-size:38px;line-height:1;color:var(--lime);letter-spacing:-.02em;white-space:nowrap}
+.pb .pt{font-size:17px}
+.pb .ps{display:block;margin-top:4px;font-size:14px}
+@media(min-width:701px){.pb .pn{font-size:42px}.pb .pt{font-size:19px}.pb .ps{font-size:16px}}
+@media(min-width:900px){.hero{padding-top:32px}.hero h1{margin-bottom:16px}.hero-proof.pb{margin-top:8px}}
