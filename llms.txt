@@ -20,6 +20,7 @@ Facts (as of 16 December 2026):
 ## Pages
 - [BioFiling Next biological soil test: prices, comparison with other soil biology tests, FAQ](https://www.biofiling.eu/)
 - [A real BioFiling report on one soil sample](https://www.biofiling.eu/sample-report/)
+- [Bir toprak numunesinin gerçek BioFiling raporu (Türkçe örnek rapor)](https://www.biofiling.eu/sample-report/tr/)
 - [Can you test soil for Fusarium and other pathogens? What a real soil DNA report shows](https://www.biofiling.eu/soil-pathogen-test/)
 - [Index scores or named pathogens: two soil DNA tests compared, with dated vendor sources](https://www.biofiling.eu/becrop-test-vs-biofiling/)
 - [How much soil life, or which pathogens: a PLFA test and BioFiling Next compared, with a dated vendor source](https://www.biofiling.eu/eurofins-soil-life-monitor-vs-biofiling/)
