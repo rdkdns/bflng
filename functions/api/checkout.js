@@ -38,7 +38,8 @@ const CROP_LABEL = {
   cs: 'Plodina(y)', sk: 'Plodina(y)', lt: 'Pasėlis(iai)', lv: 'Kultūra(s)', et: 'Kultuur(id)',
   sv: 'Gröda(or)', da: 'Afgrøde(r)', fi: 'Kasvi(t)', nb: 'Vekst(er)', no: 'Vekst(er)',
 };
-const TY_LANGS = ['uk', 'pl', 'de'];
+// Every language home has its own thank-you page since 19 Dec 2026 (site/build_thankyou.py; Denis Radiuk, 18 Dec 2026: "so all from a to z in all the language and region versions is equally there").
+const TY_LANGS = ['uk', 'pl', 'de', 'es', 'pt', 'it', 'el', 'fr', 'mt', 'ga', 'cy', 'ca', 'eu', 'gl', 'nl', 'hr', 'sl', 'bg', 'ro', 'hu', 'cs', 'sk', 'lt', 'lv', 'et', 'sv', 'da', 'fi', 'nb'];
 const SITE = 'https://www.biofiling.eu';
 
 function redirect(url, status, note) {
