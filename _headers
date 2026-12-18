@@ -29,3 +29,22 @@
 
 /sample-report/page-5.webp
   X-Robots-Tag: noindex
+
+# Turkish sample report (same rule)
+/sample-report/tr/BioFiling-Next-ornek-rapor.pdf
+  X-Robots-Tag: noindex
+
+/sample-report/tr/page-1.webp
+  X-Robots-Tag: noindex
+
+/sample-report/tr/page-2.webp
+  X-Robots-Tag: noindex
+
+/sample-report/tr/page-3.webp
+  X-Robots-Tag: noindex
+
+/sample-report/tr/page-4.webp
+  X-Robots-Tag: noindex
+
+/sample-report/tr/page-5.webp
+  X-Robots-Tag: noindex
