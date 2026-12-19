@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many points make one soil sample?","acceptedAnswer":{"@type":"Answer","text":"3 to 12 points in the same block go into one container or bag: that is one sample for that field. As a guide: 1 ha 5 points, 2 to 5 ha 7, 6 to 10 ha 10, 11 to 50 ha 15, 51 to 100 ha 20."}},{"@type":"Question","name":"How deep should I take a soil sample for a DNA test?","acceptedAnswer":{"@type":"Answer","text":"Soil from 3 to 10 cm, together with the plant residues in it, about 5 ml per point."}},{"@type":"Question","name":"Do I need a special sampling kit?","acceptedAnswer":{"@type":"Answer","text":"No. A sterile urine container from any pharmacy, or a sterile bag, new disposable gloves, a marker and a clean spade or spatula are enough."}},{"@type":"Question","name":"Where do I send the soil sample?","acceptedAnswer":{"@type":"Answer","text":"One way to the nearest sample collection point; its address comes with your order confirmation."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to take a soil sample for a DNA test","description":"How to take a soil sample for a DNA-based soil microbiome analysis: what you need, where and how deep to sample, how many points per field, and where to send it. Seven steps.","image":"https://www.biofiling.eu/img/share-en.png","inLanguage":"en","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"GreenClinic LifeScience","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"publisher":{"@type":"Organization","name":"GreenClinic LifeScience","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"mainEntityOfPage":"https://www.biofiling.eu/soil-sampling-dna-test/"}</script>
 </head>
@@ -79,6 +79,63 @@
     <p class="foot">BioFiling™ by GreenClinic LifeScience. Sold by GNerdiX OÜ, registry code 12933228, VAT EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Detecting an organism in soil does not by itself establish active plant disease.</p>
   </div>
 
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Get the sample report, an offer or an answer.</h2>
+      <p class="band-p">One address is enough to start. No payment at this step. How we use your email: <a href="/privacy/">privacy notice</a>.</p>
+      <ol class="order-next">
+        <li>You send the request.</li>
+        <li>We reply by email with the report or a written offer.</li>
+        <li>You confirm, send the samples and receive your report.</li>
+      </ol>
+      <p class="order-alt">Prefer email or phone? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Sending…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Order or ask</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Send me the sample report</span></label>
+          <label><input type="radio" name="intent" value="order"><span>I want to order an analysis</span></label>
+          <label><input type="radio" name="intent" value="question"><span>I have a question</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Number of samples</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Country</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Crops (optional)</span><input name="crop" type="text"></label>
+        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Your question</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>I agree that GNerdiX OÜ stores my email address and contacts me by email about BioFiling soil analysis: offers, prices and news. I can withdraw this consent at any time by replying to any email or writing to my@gnerdix.com. <a class="textlink" href="/privacy/" target="_blank" rel="noopener">Privacy notice</a></span></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Send me the report</span><span class="l-order">Send request</span><span class="l-question">Send question</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Your mail program has opened with the request filled in. Send that email to complete it. If nothing opened, write to my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>The form could not be sent. Please email us instead.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Write an email <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Thank you. Here is the report.</h3><p>You can open the full sample report now. We will also write to your address.</p></div>
+        <div class="unsent-only order-fail"><p>The form could not be sent. Please email us instead.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Write an email <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">See how your report will look <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Want an offer for your fields?</h4>
+          <div class="field-row">
+            <label class="field"><span>Number of samples</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Country</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Crops (optional)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Ask for an offer</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Thank you. We will send a written offer.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Thank you. Your request has arrived.</h3><p>We will reply to the address you gave within one working day.</p>
+        <ol class="done-next"><li>We reply within one working day with the report or a written offer.</li><li>You confirm, send the samples and receive your report.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Pay for the order <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

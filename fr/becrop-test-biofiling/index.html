@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quelle est la différence entre le BeCrop Test et BioFiling Next ?","acceptedAnswer":{"@type":"Answer","text":"Les deux séquencent l'ADN d'un échantillon de sol. Le BeCrop Test de Biome Makers transforme les données en indices de fonction du sol, comme le cycle des nutriments et le risque de maladie, affichés dans un portail en ligne. BioFiling Next liste les organismes trouvés, pathogènes et leurs antagonistes, espèce par espèce avec les quantités, et donne une interprétation écrite pour les cultures que vous indiquez."}},{"@type":"Question","name":"Combien coûte le BeCrop Test ?","acceptedAnswer":{"@type":"Answer","text":"Biome Makers publie 199 EUR par BeCrop Test, kit de prélèvement, accès au portail et rapport par culture inclus (sa page d'assistance, lue le 14 novembre 2026). BioFiling Next coûte 169 EUR par échantillon à partir de 6 échantillons, 179 EUR pour 4 ou 5 et 189 EUR pour 1 à 3, hors TVA."}},{"@type":"Question","name":"L'une des deux analyses mesure-t-elle NPK ou la chimie du sol ?","acceptedAnswer":{"@type":"Answer","text":"Non. Biome Makers indique que le BeCrop Test ne mesure ni les niveaux de NPK ni la matière organique, et BioFiling Next non plus. Toutes deux complètent une analyse chimique du sol."}},{"@type":"Question","name":"Où voir un rapport d'exemple ?","acceptedAnswer":{"@type":"Answer","text":"Biome Makers envoie un exemple de rapport BeCrop sur demande via un formulaire de son site. Un rapport BioFiling complet et réel, anonymisé, est public sur https://www.biofiling.eu/sample-report/."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"BeCrop Test et BioFiling Next : deux analyses ADN du sol comparées côte à côte","description":"Deux analyses ADN du sol côte à côte, d'après les pages de chaque fournisseur : contenu du rapport, prix, délai, méthode et où voir un rapport d'exemple.","image":"https://www.biofiling.eu/img/share-en.png","inLanguage":"fr-FR","datePublished":"2026-11-14","dateModified":"2026-11-21","author":{"@type":"Organization","name":"GreenClinic LifeScience","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"publisher":{"@type":"Organization","name":"GNerdiX OÜ","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628678"]},"mainEntityOfPage":"https://www.biofiling.eu/fr/becrop-test-biofiling/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BioFiling","item":"https://www.biofiling.eu/fr/"},{"@type":"ListItem","position":2,"name":"BeCrop Test et BioFiling Next","item":"https://www.biofiling.eu/fr/becrop-test-biofiling/"}]}]}</script>
 </head>
@@ -115,6 +115,63 @@
 
     <p class="foot">BioFiling™ by GreenClinic LifeScience. Vendeur&nbsp;: GNerdiX OÜ, code du registre 12933228, numéro de TVA EE101910280, Juhkentali 8, 10132 Tallinn, Estonie. La détection d'un organisme dans le sol n'établit pas, à elle seule, une maladie active des plantes.</p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Demandez un rapport d'exemple, une offre ou une réponse.</h2>
+      <p class="band-p">Pour commencer, une adresse e-mail suffit. Aucun paiement à cette étape. Comment nous utilisons votre adresse&nbsp;: <a href="/fr/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+      <ol class="order-next">
+        <li>Vous envoyez votre demande.</li>
+        <li>Nous répondons par e-mail avec le rapport ou une offre écrite.</li>
+        <li>Vous confirmez, envoyez les échantillons et recevez votre rapport.</li>
+      </ol>
+      <p class="order-alt">Vous préférez l'e-mail ou le téléphone&nbsp;? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Envoi en cours…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Commander ou demander</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Je veux un rapport d'exemple</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Je veux commander l'analyse</span></label>
+          <label><input type="radio" name="intent" value="question"><span>J'ai une question</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Nombre d'échantillons</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Pays</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Cultures (facultatif)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Votre question</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>J'accepte que GNerdiX OÜ conserve mon adresse e-mail et me contacte par e-mail au sujet de l'analyse du sol BioFiling&nbsp;: offres, prix et actualités. Je peux retirer ce consentement à tout moment, en répondant à n'importe quel e-mail ou en écrivant à my@gnerdix.com. <a class="textlink" href="/fr/politique-de-confidentialite/" target="_blank" rel="noopener">Politique de confidentialité</a>. Ceci est une traduction. La version anglaise est juridiquement contraignante.</span></label>
+        <label class="hp" aria-hidden="true">Site web <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Je veux le rapport</span><span class="l-order">Envoyer la demande</span><span class="l-question">Envoyer la question</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Votre messagerie s'est ouverte avec la demande déjà remplie. Envoyez ce message pour finaliser la demande. Si rien ne s'est ouvert, écrivez à my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Le formulaire n'a pas pu être envoyé. Écrivez-nous par e-mail.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Écrire un e-mail <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Merci. Voici le rapport.</h3><p>Vous pouvez maintenant ouvrir le rapport d'exemple complet. Nous vous écrirons aussi à l'adresse indiquée.</p></div>
+        <div class="unsent-only order-fail"><p>Le formulaire n'a pas pu être envoyé. Écrivez-nous par e-mail.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Écrire un e-mail <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Voir à quoi ressemblera votre rapport <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Vous voulez une offre pour vos parcelles&nbsp;?</h4>
+          <div class="field-row">
+            <label class="field"><span>Nombre d'échantillons</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Pays</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Cultures (facultatif)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Demander une offre</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Merci. Nous vous enverrons une offre écrite.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Merci. Nous avons bien reçu votre demande.</h3><p>Nous répondrons à l'adresse indiquée sous un jour ouvré.</p>
+        <ol class="done-next"><li>Sous un jour ouvré, nous répondons avec le rapport ou une offre écrite.</li><li>Vous confirmez, envoyez les échantillons et recevez votre rapport.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Payer la commande <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

@@ -39,7 +39,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vilket jordbiologitest identifierar patogener i jorden?","acceptedAnswer":{"@type":"Answer","text":"Bara tester som läser DNA. En riktad PCR- eller qPCR-panel upptäcker de patogener den byggts för. DNA-sekvensering av hela jordens samhälle namnger de patogener som faktiskt hittas, på artnivå. Respiration, microBIOMETER, mikroskopi och PLFA mäter aktivitet, biomassa eller breda grupper och namnger inte patogenarter."}},{"@type":"Question","name":"Vad är skillnaden mellan ett PLFA-, ett respirations- och ett DNA-test av jord?","acceptedAnswer":{"@type":"Answer","text":"Ett respirationstest (CO2-puls) mäter hur aktivt jordlivet är. Ett PLFA-test mäter hur mycket levande mikrobiell biomassa som finns, fördelad på breda grupper som bakterier och svampar. Ett DNA-test identifierar vilka organismer som finns, art för art, patogener inräknade."}},{"@type":"Question","name":"Vad kostar ett jordbiologiskt test i Europa?","acceptedAnswer":{"@type":"Answer","text":"Publicerade priser lästa den 15 december 2026: en nematodbedömning hos METK i Estland kostar 80 euro plus skatt per prov; LAMMC i Litauen anger räkning av bakteriekolonier till 9,92 euro och 16S- eller ITS-sekvensering till 140,50 euro, båda exkl. moms; Biome Makers anger BeCrop-testet till 199 euro. Eurofins, SEQme, NexBio och Soilytix publicerar inget pris. BioFiling Next kostar 169 euro per prov för 6 eller fler prov, 179 euro för 4 eller 5 och 189 euro för 1 till 3, exkl. moms."}},{"@type":"Question","name":"Räcker ett microBIOMETER-test för att kontrollera jordens hälsa?","acceptedAnswer":{"@type":"Answer","text":"Det mäter total mikrobiell biomassa och förhållandet mellan svampar och bakterier på gården på cirka 20 minuter. Det identifierar inte organismer. En oberoende studie 2025 fann det acceptabelt för total biomassa men inte i överensstämmelse med PLFA för förhållandet mellan svampar och bakterier."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Biologiskt jordprov: jordbiologitester jämförda. Vilket visar vad som hotar din gröda?","description":"Vilket biologiskt jordprov namnger patogenerna? Sju tester jämförda. BioFiling Next: 169 € från 6 prov, 179 € för 4–5, 189 € för 1–3, exkl. moms.","image":"https://www.biofiling.eu/img/share-en.png","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"sv","mainEntityOfPage":"https://www.biofiling.eu/sv/biologiskt-jordprov/","author":{"@id":"https://www.biofiling.eu/#organization"},"publisher":{"@id":"https://www.biofiling.eu/#organization"},"about":{"@id":"https://www.biofiling.eu/#product"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BioFiling","item":"https://www.biofiling.eu/sv/"},{"@type":"ListItem","position":2,"name":"Jordbiologitester jämförda","item":"https://www.biofiling.eu/sv/biologiskt-jordprov/"}]}]}</script>
 </head>
@@ -127,6 +127,63 @@
 
     <p class="foot">BioFiling™ av GreenClinic LifeScience. Såld av GNerdiX OÜ, reg.nr 12933228, momsreg.nr EE101910280, Juhkentali 8, 10132 Tallinn, Estland. Att en organism upptäcks i jord visar inte i sig aktiv växtsjukdom.</p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Få exempelrapporten, ett erbjudande eller ett svar.</h2>
+      <p class="band-p">En adress räcker för att börja. Ingen betalning i det här steget. Så använder vi din e-postadress: <a href="/sv/integritetspolicy/">integritetspolicy</a>.</p>
+      <ol class="order-next">
+        <li>Du skickar förfrågan.</li>
+        <li>Vi svarar via e-post med rapporten eller ett skriftligt erbjudande.</li>
+        <li>Du bekräftar, skickar proverna och får din rapport.</li>
+      </ol>
+      <p class="order-alt">Föredrar du e-post eller telefon? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Skickar …" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Beställ eller fråga</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Skicka exempelrapporten till mig</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Jag vill beställa en analys</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Jag har en fråga</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Antal prov</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Land</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Grödor (valfritt)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-post</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Din fråga</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Jag godkänner att GNerdiX OÜ lagrar min e-postadress och kontaktar mig via e-post om BioFilings jordanalys: erbjudanden, priser och nyheter. Jag kan när som helst återkalla samtycket genom att svara på valfritt e-postmeddelande eller skriva till my@gnerdix.com. <a class="textlink" href="/sv/integritetspolicy/" target="_blank" rel="noopener">Integritetspolicy</a>. Detta är en översättning. Den engelska versionen är juridiskt bindande.</span></label>
+        <label class="hp" aria-hidden="true">Webbplats <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Skicka rapporten till mig</span><span class="l-order">Skicka förfrågan</span><span class="l-question">Skicka frågan</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Ditt e-postprogram har öppnats med förfrågan ifylld. Skicka e-postmeddelandet för att slutföra. Om inget öppnades, skriv till my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Formuläret kunde inte skickas. Skriv till oss via e-post i stället.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Skriv ett e-postmeddelande <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Tack. Här är rapporten.</h3><p>Du kan öppna hela exempelrapporten nu. Vi skriver också till din adress.</p></div>
+        <div class="unsent-only order-fail"><p>Formuläret kunde inte skickas. Skriv till oss via e-post i stället.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Skriv ett e-postmeddelande <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Se hur din rapport kommer att se ut <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Vill du ha ett erbjudande för dina fält?</h4>
+          <div class="field-row">
+            <label class="field"><span>Antal prov</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Land</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Grödor (valfritt)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Begär ett erbjudande</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Tack. Vi skickar ett skriftligt erbjudande.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Tack. Din förfrågan har kommit fram.</h3><p>Vi svarar på den adress du angav inom en arbetsdag.</p>
+        <ol class="done-next"><li>Vi svarar inom en arbetsdag med rapporten eller ett skriftligt erbjudande.</li><li>Du bekräftar, skickar proverna och får din rapport.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Betala beställningen <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

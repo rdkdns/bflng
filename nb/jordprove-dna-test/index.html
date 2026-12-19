@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hvor mange punkter utgjør én jordprøve?","acceptedAnswer":{"@type":"Answer","text":"3 til 12 punkter i samme skifte går i én beholder eller pose: det er én prøve for den åkeren. Som veiledning: 1 ha 5 punkter, 2 til 5 ha 7, 6 til 10 ha 10, 11 til 50 ha 15, 51 til 100 ha 20."}},{"@type":"Question","name":"Hvor dypt bør jeg ta en jordprøve til DNA-test?","acceptedAnswer":{"@type":"Answer","text":"Jord fra 3 til 10 cm, sammen med planterestene i den, omtrent 5 ml per punkt."}},{"@type":"Question","name":"Trenger jeg et spesielt prøvesett?","acceptedAnswer":{"@type":"Answer","text":"Nei. En steril urinprøvebeholder fra et apotek, eller en steril pose, nye engangshansker, en tusj og en ren spade eller spatel er nok."}},{"@type":"Question","name":"Hvor sender jeg jordprøven?","acceptedAnswer":{"@type":"Answer","text":"Én vei til nærmeste prøvemottak; adressen får du med ordrebekreftelsen."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Slik tar du en jordprøve til DNA-test","description":"Slik tar du en jordprøve til en DNA-basert analyse av jordmikrobiomet: hva du trenger, hvor og hvor dypt du tar prøven, hvor mange punkter per åker og hvor du sender den. Sju trinn.","image":"https://www.biofiling.eu/img/share-en.png","inLanguage":"nb","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"GreenClinic LifeScience","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"publisher":{"@type":"Organization","name":"GreenClinic LifeScience","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"mainEntityOfPage":"https://www.biofiling.eu/nb/jordprove-dna-test/"}</script>
 </head>
@@ -79,6 +79,63 @@
     <p class="foot">BioFiling™ av GreenClinic LifeScience. Selges av GNerdiX OÜ, org.nr. 12933228, MVA EE101910280, Juhkentali 8, 10132 Tallinn, Estland. At en organisme påvises i jord, er i seg selv ikke bevis for aktiv plantesykdom.</p>
   </div>
 
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Få eksempelrapporten, et tilbud eller et svar.</h2>
+      <p class="band-p">Én adresse er nok for å komme i gang. Ingen betaling i dette trinnet. Slik bruker vi e-postadressen din: <a href="/nb/personvernerklaering/">personvernerklæring</a>.</p>
+      <ol class="order-next">
+        <li>Du sender forespørselen.</li>
+        <li>Vi svarer på e-post med rapporten eller et skriftlig tilbud.</li>
+        <li>Du bekrefter, sender prøvene og får rapporten din.</li>
+      </ol>
+      <p class="order-alt">Foretrekker du e-post eller telefon? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Sender …" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Bestill eller spør</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Send meg eksempelrapporten</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Jeg vil bestille en analyse</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Jeg har et spørsmål</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Antall prøver</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Land</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Vekster (valgfritt)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-post</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Spørsmålet ditt</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Jeg samtykker til at GNerdiX OÜ lagrer e-postadressen min og kontakter meg på e-post om BioFiling-jordanalyse: tilbud, priser og nyheter. Jeg kan trekke samtykket tilbake når som helst ved å svare på en hvilken som helst e-post eller skrive til my@gnerdix.com. <a class="textlink" href="/nb/personvernerklaering/" target="_blank" rel="noopener">Personvernerklæring</a>. Dette er en oversettelse. Den engelske versjonen er juridisk bindende.</span></label>
+        <label class="hp" aria-hidden="true">Nettsted <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Send meg rapporten</span><span class="l-order">Send forespørsel</span><span class="l-question">Send spørsmål</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>E-postprogrammet ditt har åpnet seg med forespørselen utfylt. Send e-posten for å fullføre. Hvis ingenting åpnet seg, skriv til my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Skjemaet kunne ikke sendes. Send oss en e-post i stedet.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Skriv en e-post <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Takk. Her er rapporten.</h3><p>Du kan åpne hele eksempelrapporten nå. Vi skriver også til adressen din.</p></div>
+        <div class="unsent-only order-fail"><p>Skjemaet kunne ikke sendes. Send oss en e-post i stedet.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Skriv en e-post <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Se en ekte eksempelrapport <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Vil du ha et tilbud for åkrene dine?</h4>
+          <div class="field-row">
+            <label class="field"><span>Antall prøver</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Land</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Vekster (valgfritt)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Be om tilbud</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Takk. Vi sender et skriftlig tilbud.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Takk. Forespørselen din er mottatt.</h3><p>Vi svarer til adressen du oppga innen én arbeidsdag.</p>
+        <ol class="done-next"><li>Vi svarer innen én arbeidsdag med rapporten eller et skriftlig tilbud.</li><li>Du bekrefter, sender prøvene og får rapporten din.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Betal for bestillingen <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

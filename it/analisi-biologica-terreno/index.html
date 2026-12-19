@@ -39,7 +39,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quale analisi biologica del suolo identifica i patogeni del suolo?","acceptedAnswer":{"@type":"Answer","text":"Solo le analisi che leggono il DNA. Un pannello PCR o qPCR mirato rileva i patogeni per cui è stato costruito. Il sequenziamento del DNA dell'intera comunità del suolo nomina, per specie, i patogeni effettivamente trovati. I test di respirazione, microBIOMETER, microscopia e PLFA misurano attività, biomassa o grandi gruppi e non nominano le specie di patogeni."}},{"@type":"Question","name":"Che differenza c'è tra un'analisi PLFA, una di respirazione e una del DNA del suolo?","acceptedAnswer":{"@type":"Answer","text":"Un test di respirazione (picco di CO2) misura quanto è attiva la vita del suolo. Un test PLFA misura quanta biomassa microbica vivente c'è, per grandi gruppi come batteri e funghi. Un test del DNA identifica quali organismi sono presenti, specie per specie, patogeni compresi."}},{"@type":"Question","name":"Quanto costa un'analisi biologica del suolo in Europa?","acceptedAnswer":{"@type":"Answer","text":"Prezzi pubblicati letti il 15 dicembre 2026: una valutazione dei nematodi presso METK in Estonia costa 80 € più imposta per campione; LAMMC in Lituania elenca una conta delle colonie batteriche a 9,92 € e il sequenziamento 16S o ITS a 140,50 €, entrambi IVA esclusa; Biome Makers elenca il test BeCrop a 199 €. Eurofins, SEQme, NexBio e Soilytix non pubblicano alcun prezzo. BioFiling Next costa 169 € a campione con 6 o più campioni, 179 € con 4 o 5 e 189 € con 1–3, IVA esclusa."}},{"@type":"Question","name":"Il test microBIOMETER basta per controllare la salute del suolo?","acceptedAnswer":{"@type":"Answer","text":"Misura la biomassa microbica totale e il rapporto tra funghi e batteri in azienda in circa 20 minuti. Non identifica gli organismi. Uno studio indipendente del 2025 lo ha trovato accettabile per la biomassa totale ma non concorde con il PLFA sul rapporto tra funghi e batteri."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Quale analisi biologica del terreno scegliere per sapere che cosa minaccia la coltura? Sette test a confronto","description":"Sette tipi di analisi biologica del suolo a confronto: respirazione, microBIOMETER, microscopia, PLFA, conte su piastra, pannelli PCR e sequenziamento del DNA. Che cosa misura ciascuna, quali nominano i patogeni, prezzi pubblicati letti il 15 dic 2026.","image":"https://www.biofiling.eu/img/share-en.png","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"it-IT","mainEntityOfPage":"https://www.biofiling.eu/it/analisi-biologica-terreno/","author":{"@id":"https://www.biofiling.eu/#organization"},"publisher":{"@id":"https://www.biofiling.eu/#organization"},"about":{"@id":"https://www.biofiling.eu/#product"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BioFiling","item":"https://www.biofiling.eu/it/"},{"@type":"ListItem","position":2,"name":"Analisi biologiche del suolo a confronto","item":"https://www.biofiling.eu/it/analisi-biologica-terreno/"}]}]}</script>
 </head>
@@ -128,6 +128,63 @@
 
     <p class="foot">BioFiling™ di GreenClinic LifeScience. Venduto da GNerdiX OÜ, codice di registro 12933228, partita IVA EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Rilevare un organismo nel terreno non stabilisce, di per sé, una malattia attiva delle piante.</p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Chiedi un referto di esempio, un'offerta o una risposta.</h2>
+      <p class="band-p">Per iniziare basta un indirizzo e-mail. In questo passaggio non c'è alcun pagamento. Come usiamo il tuo indirizzo: <a href="/it/informativa-privacy/">informativa sulla privacy</a>.</p>
+      <ol class="order-next">
+        <li>Invii la tua richiesta.</li>
+        <li>Rispondiamo via e-mail con il referto o un'offerta scritta.</li>
+        <li>Confermi, spedisci i campioni e ricevi il tuo referto.</li>
+      </ol>
+      <p class="order-alt">Preferisci e-mail o telefono? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Invio in corso…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Ordinare o chiedere</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Voglio un referto di esempio</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Voglio ordinare l'analisi</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Ho una domanda</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Numero di campioni</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Paese</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Colture (facoltativo)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>La tua domanda</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Accetto che GNerdiX OÜ conservi il mio indirizzo e-mail e mi contatti via e-mail sull'analisi del terreno BioFiling: offerte, prezzi e novità. Posso revocare questo consenso in qualsiasi momento, rispondendo a una qualsiasi e-mail o scrivendo a my@gnerdix.com. <a class="textlink" href="/it/informativa-privacy/" target="_blank" rel="noopener">Informativa sulla privacy</a>. Questa è una traduzione. La versione inglese è giuridicamente vincolante.</span></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Voglio il referto</span><span class="l-order">Invia richiesta</span><span class="l-question">Invia domanda</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Il tuo programma di posta si è aperto con la richiesta già compilata. Invia quel messaggio per completare la richiesta. Se non si è aperto nulla, scrivi a my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Non è stato possibile inviare il modulo. Scrivici via e-mail.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Scrivi un'e-mail <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Grazie. Ecco il referto.</h3><p>Ora puoi aprire il referto di esempio completo. Ti scriveremo anche all'indirizzo indicato.</p></div>
+        <div class="unsent-only order-fail"><p>Non è stato possibile inviare il modulo. Scrivici via e-mail.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Scrivi un'e-mail <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Guarda come sarà il tuo referto <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Vuoi un'offerta per i tuoi campi?</h4>
+          <div class="field-row">
+            <label class="field"><span>Numero di campioni</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Paese</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Colture (facoltativo)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Chiedi un'offerta</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Grazie. Ti invieremo un'offerta scritta.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Grazie. Abbiamo ricevuto la tua richiesta.</h3><p>Risponderemo all'indirizzo indicato entro un giorno lavorativo.</p>
+        <ol class="done-next"><li>Entro un giorno lavorativo rispondiamo con il referto o un'offerta scritta.</li><li>Confermi, spedisci i campioni e ricevi il tuo referto.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Paga l'ordine <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Câte puncte formează o probă de sol?","acceptedAnswer":{"@type":"Answer","text":"3 până la 12 puncte din aceeași parcelă se pun într-un singur recipient sau o singură pungă: aceea este o probă pentru câmpul respectiv. Orientativ: 1 ha 5 puncte, 2 până la 5 ha 7, 6 până la 10 ha 10, 11 până la 50 ha 15, 51 până la 100 ha 20."}},{"@type":"Question","name":"La ce adâncime recoltez o probă de sol pentru analiza ADN?","acceptedAnswer":{"@type":"Answer","text":"Sol de la 3 până la 10 cm, împreună cu resturile vegetale din el, circa 5 ml pe punct."}},{"@type":"Question","name":"Am nevoie de un kit special de recoltare?","acceptedAnswer":{"@type":"Answer","text":"Nu. Sunt suficiente un recipient steril pentru urină de la orice farmacie sau o pungă sterilă, mănuși noi de unică folosință, un marker și o lopățică sau o spatulă curată."}},{"@type":"Question","name":"Unde trimit proba de sol?","acceptedAnswer":{"@type":"Answer","text":"Într-un singur sens, la cel mai apropiat punct de colectare a probelor; adresa lui vine odată cu confirmarea comenzii."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cum recoltați o probă de sol pentru analiza ADN","description":"Cum recoltați o probă de sol pentru o analiză a microbiomului solului bazată pe ADN: ce vă trebuie, unde și la ce adâncime recoltați, câte puncte pe câmp și unde o trimiteți. Șapte pași.","image":"https://www.biofiling.eu/img/share-en.png","inLanguage":"ro","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"GreenClinic LifeScience","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"publisher":{"@type":"Organization","name":"GreenClinic LifeScience","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"mainEntityOfPage":"https://www.biofiling.eu/ro/recoltare-proba-sol-adn/"}</script>
 </head>
@@ -79,6 +79,63 @@
     <p class="foot">BioFiling™ de la GreenClinic LifeScience. Vândut de GNerdiX OÜ, cod de înregistrare 12933228, TVA EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Detectarea unui organism în sol nu stabilește, prin ea însăși, o boală activă a plantei.</p>
   </div>
 
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Obțineți raportul-model, o ofertă sau un răspuns.</h2>
+      <p class="band-p">Este suficientă o adresă pentru a începe. Nicio plată în acest pas. Cum folosim adresa dumneavoastră de e-mail: <a href="/ro/politica-de-confidentialitate/">politica de confidențialitate</a>.</p>
+      <ol class="order-next">
+        <li>Trimiteți cererea.</li>
+        <li>Vă răspundem prin e-mail, cu raportul sau cu o ofertă scrisă.</li>
+        <li>Confirmați, trimiteți probele și primiți raportul.</li>
+      </ol>
+      <p class="order-alt">Preferați e-mailul sau telefonul? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Se trimite…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Comandă sau întrebare</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Trimiteți-mi raportul-model</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Vreau să comand o analiză</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Am o întrebare</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Număr de probe</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Țara</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Culturi (opțional)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Întrebarea dumneavoastră</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Sunt de acord ca GNerdiX OÜ să îmi stocheze adresa de e-mail și să mă contacteze prin e-mail cu privire la analiza solului BioFiling: oferte, prețuri și noutăți. Îmi pot retrage acest consimțământ în orice moment, răspunzând la orice e-mail sau scriind la my@gnerdix.com. <a class="textlink" href="/ro/politica-de-confidentialitate/" target="_blank" rel="noopener">Politica de confidențialitate</a>. Aceasta este o traducere. Versiunea în limba engleză este obligatorie din punct de vedere juridic.</span></label>
+        <label class="hp" aria-hidden="true">Site web <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Trimiteți-mi raportul</span><span class="l-order">Trimiteți cererea</span><span class="l-question">Trimiteți întrebarea</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Programul dumneavoastră de e-mail s-a deschis cu cererea completată. Trimiteți acel e-mail pentru a o finaliza. Dacă nu s-a deschis nimic, scrieți la my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Formularul nu a putut fi trimis. Vă rugăm să ne scrieți un e-mail.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Scrieți un e-mail <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Vă mulțumim. Iată raportul.</h3><p>Puteți deschide acum raportul-model complet. Vă vom scrie și la adresa dumneavoastră.</p></div>
+        <div class="unsent-only order-fail"><p>Formularul nu a putut fi trimis. Vă rugăm să ne scrieți un e-mail.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Scrieți un e-mail <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Vedeți cum va arăta raportul dumneavoastră <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Doriți o ofertă pentru câmpurile dumneavoastră?</h4>
+          <div class="field-row">
+            <label class="field"><span>Număr de probe</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Țara</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Culturi (opțional)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Cereți o ofertă</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Vă mulțumim. Vă vom trimite o ofertă scrisă.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Vă mulțumim. Cererea dumneavoastră a ajuns.</h3><p>Vă vom răspunde, la adresa indicată, în termen de o zi lucrătoare.</p>
+        <ol class="done-next"><li>Vă răspundem în termen de o zi lucrătoare, cu raportul sau cu o ofertă scrisă.</li><li>Confirmați, trimiteți probele și primiți raportul.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Plătiți comanda <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

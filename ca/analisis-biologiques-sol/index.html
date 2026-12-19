@@ -39,7 +39,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quina anàlisi biològica del sòl identifica patògens del sòl?","acceptedAnswer":{"@type":"Answer","text":"Només les que llegeixen l'ADN. Un panell PCR o qPCR dirigit detecta els patògens per als quals està fet. La seqüenciació de l'ADN de tota la comunitat del sòl anomena, per espècie, els patògens que realment es troben. Les anàlisis de respiració, microBIOMETER, microscòpia i PLFA mesuren activitat, biomassa o grans grups i no anomenen espècies de patògens."}},{"@type":"Question","name":"Quina diferència hi ha entre una anàlisi PLFA, una de respiració i una d'ADN del sòl?","acceptedAnswer":{"@type":"Answer","text":"Una anàlisi de respiració (pic de CO2) mesura com d'activa és la vida del sòl. Una anàlisi PLFA mesura quanta biomassa microbiana viva hi ha, per grans grups com ara bacteris i fongs. Una anàlisi d'ADN identifica quins organismes hi són, espècie per espècie, patògens inclosos."}},{"@type":"Question","name":"Quant costa una anàlisi biològica del sòl a Europa?","acceptedAnswer":{"@type":"Answer","text":"Preus publicats llegits el 15 de desembre de 2026: una valoració de nematodes a METK, a Estònia, costa 80 EUR més impostos per mostra; LAMMC, a Lituània, llista un recompte de colònies bacterianes a 9,92 EUR i una seqüenciació 16S o ITS a 140,50 EUR, tots dos sense IVA; Biome Makers llista l'anàlisi BeCrop a 199 EUR. Eurofins, SEQme, NexBio i Soilytix no publiquen preu. BioFiling Next costa 169 EUR per mostra a partir de 6 mostres, 179 EUR per a 4 o 5 i 189 EUR per a 1 a 3, sense IVA."}},{"@type":"Question","name":"Una anàlisi microBIOMETER n'hi ha prou per comprovar la salut del sòl?","acceptedAnswer":{"@type":"Answer","text":"Mesura la biomassa microbiana total i la proporció de fongs respecte als bacteris a la parcel·la en uns 20 minuts. No identifica organismes. Un estudi independent del 2025 la va trobar acceptable per a la biomassa total, però no coincident amb PLFA en la proporció de fongs respecte als bacteris."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Anàlisis biològiques del sòl comparades: quina t'explica què amenaça el teu cultiu?","description":"Set tipus d'anàlisi biològica del sòl comparats: respiració, microBIOMETER, microscòpia, PLFA, recomptes de cultiu, panells PCR i seqüenciació d'ADN. Què mesura cadascun, quins nomenen patògens, preus publicats llegits el 15.12.2026.","image":"https://www.biofiling.eu/img/share-en.png","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"ca","mainEntityOfPage":"https://www.biofiling.eu/ca/analisis-biologiques-sol/","author":{"@id":"https://www.biofiling.eu/#organization"},"publisher":{"@id":"https://www.biofiling.eu/#organization"},"about":{"@id":"https://www.biofiling.eu/#product"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BioFiling","item":"https://www.biofiling.eu/ca/"},{"@type":"ListItem","position":2,"name":"Anàlisis biològiques del sòl comparades","item":"https://www.biofiling.eu/ca/analisis-biologiques-sol/"}]}]}</script>
 </head>
@@ -128,6 +128,63 @@
 
     <p class="foot">BioFiling™ de GreenClinic LifeScience. Venedor: GNerdiX OÜ, codi de registre 12933228, número d'IVA EE101910280, Juhkentali 8, 10132 Tallinn, Estònia. Detectar un organisme al sòl no estableix per si sol una malaltia activa de la planta.</p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Demana un informe de mostra, una oferta o una resposta.</h2>
+      <p class="band-p">Per començar, n'hi ha prou amb una adreça de correu electrònic. En aquest pas no pagues res. Com fem servir la teva adreça: <a href="/ca/politica-de-privacitat/">política de privacitat</a>.</p>
+      <ol class="order-next">
+        <li>Envies la sol·licitud.</li>
+        <li>Et responem per correu electrònic amb l'informe o una oferta escrita.</li>
+        <li>Confirmes, envies les mostres i reps el teu informe.</li>
+      </ol>
+      <p class="order-alt">Prefereixes el correu electrònic o el telèfon? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="S&#x27;està enviant…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Comanda o sol·licitud</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Vull un informe de mostra</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Vull encarregar l'anàlisi</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Tinc una pregunta</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Nombre de mostres</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>País</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Cultius (opcional)</span><input name="crop" type="text"></label>
+        <label class="field"><span>Correu electrònic</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>La teva pregunta</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Accepto que GNerdiX OÜ guardi la meva adreça de correu electrònic i em contacti per correu electrònic sobre l'anàlisi del sòl BioFiling: ofertes, preus i novetats. Puc retirar aquest consentiment en qualsevol moment responent a qualsevol correu o escrivint a my@gnerdix.com. <a class="textlink" href="/ca/politica-de-privacitat/" target="_blank" rel="noopener">Avís de privacitat</a>. Això és una traducció. La versió en anglès és jurídicament vinculant.</span></label>
+        <label class="hp" aria-hidden="true">Lloc web <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Vull l'informe</span><span class="l-order">Enviar la sol·licitud</span><span class="l-question">Enviar la pregunta</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>S'ha obert el teu correu electrònic amb la sol·licitud ja emplenada. Envia aquell missatge per completar la sol·licitud. Si no s'ha obert res, escriu a my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>No s'ha pogut enviar el formulari. Escriu-nos per correu electrònic.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Escriure un correu <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Gràcies. Aquí tens l'informe.</h3><p>Ja pots obrir l'informe de mostra complet. També t'escriurem a l'adreça que ens has donat.</p></div>
+        <div class="unsent-only order-fail"><p>No s'ha pogut enviar el formulari. Escriu-nos per correu electrònic.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Escriure un correu <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Mira com serà el teu informe <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Vols una oferta per a les teves parcel·les?</h4>
+          <div class="field-row">
+            <label class="field"><span>Nombre de mostres</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>País</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Cultius (opcional)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Demanar una oferta</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Gràcies. T'enviarem una oferta escrita.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Gràcies. Hem rebut la teva sol·licitud.</h3><p>Et respondrem a l'adreça que ens has donat en un dia laborable.</p>
+        <ol class="done-next"><li>En un dia laborable et responem amb l'informe o una oferta escrita.</li><li>Confirmes, envies les mostres i reps el teu informe.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Pagar la comanda <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

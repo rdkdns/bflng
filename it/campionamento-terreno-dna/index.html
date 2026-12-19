@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanti punti formano un campione di terreno?","acceptedAnswer":{"@type":"Answer","text":"3–12 punti dello stesso blocco vanno in un unico contenitore o sacchetto: è un campione per quell'appezzamento. Come riferimento: 1 ha 5 punti, 2–5 ha 7, 6–10 ha 10, 11–50 ha 15, 51–100 ha 20."}},{"@type":"Question","name":"A che profondità prelevare il campione di terreno per l'analisi del DNA?","acceptedAnswer":{"@type":"Answer","text":"Terreno a 3–10 cm di profondità, insieme ai residui vegetali, circa 5 ml per punto."}},{"@type":"Question","name":"Serve un kit di campionamento speciale?","acceptedAnswer":{"@type":"Answer","text":"No. Bastano un contenitore sterile per urine di qualsiasi farmacia o un sacchetto sterile, guanti monouso nuovi, un pennarello e una paletta o spatola pulita."}},{"@type":"Question","name":"Dove spedisco il campione di terreno?","acceptedAnswer":{"@type":"Answer","text":"Solo andata, al punto di ricevimento campioni più vicino; l'indirizzo ti arriva con la conferma dell'ordine."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Come si preleva un campione di terreno per l'analisi del DNA?","description":"Come prelevare un campione di terreno per un'analisi del microbioma basata sul DNA: che cosa serve, dove e a che profondità prelevare, quanti punti per appezzamento e dove spedirlo. Sette passaggi.","image":"https://www.biofiling.eu/img/share-en.png","inLanguage":"it-IT","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"GreenClinic LifeScience","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"publisher":{"@type":"Organization","name":"GreenClinic LifeScience","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"mainEntityOfPage":"https://www.biofiling.eu/it/campionamento-terreno-dna/"}</script>
 </head>
@@ -79,6 +79,63 @@
     <p class="foot">BioFiling™ di GreenClinic LifeScience. Venduto da GNerdiX OÜ, codice di registro 12933228, partita IVA EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Rilevare un organismo nel terreno non stabilisce, di per sé, una malattia attiva delle piante.</p>
   </div>
 
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Chiedi un referto di esempio, un'offerta o una risposta.</h2>
+      <p class="band-p">Per iniziare basta un indirizzo e-mail. In questo passaggio non c'è alcun pagamento. Come usiamo il tuo indirizzo: <a href="/it/informativa-privacy/">informativa sulla privacy</a>.</p>
+      <ol class="order-next">
+        <li>Invii la tua richiesta.</li>
+        <li>Rispondiamo via e-mail con il referto o un'offerta scritta.</li>
+        <li>Confermi, spedisci i campioni e ricevi il tuo referto.</li>
+      </ol>
+      <p class="order-alt">Preferisci e-mail o telefono? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Invio in corso…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Ordinare o chiedere</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Voglio un referto di esempio</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Voglio ordinare l'analisi</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Ho una domanda</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Numero di campioni</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Paese</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Colture (facoltativo)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>La tua domanda</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Accetto che GNerdiX OÜ conservi il mio indirizzo e-mail e mi contatti via e-mail sull'analisi del terreno BioFiling: offerte, prezzi e novità. Posso revocare questo consenso in qualsiasi momento, rispondendo a una qualsiasi e-mail o scrivendo a my@gnerdix.com. <a class="textlink" href="/it/informativa-privacy/" target="_blank" rel="noopener">Informativa sulla privacy</a>. Questa è una traduzione. La versione inglese è giuridicamente vincolante.</span></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Voglio il referto</span><span class="l-order">Invia richiesta</span><span class="l-question">Invia domanda</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Il tuo programma di posta si è aperto con la richiesta già compilata. Invia quel messaggio per completare la richiesta. Se non si è aperto nulla, scrivi a my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Non è stato possibile inviare il modulo. Scrivici via e-mail.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Scrivi un'e-mail <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Grazie. Ecco il referto.</h3><p>Ora puoi aprire il referto di esempio completo. Ti scriveremo anche all'indirizzo indicato.</p></div>
+        <div class="unsent-only order-fail"><p>Non è stato possibile inviare il modulo. Scrivici via e-mail.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Scrivi un'e-mail <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Guarda come sarà il tuo referto <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Vuoi un'offerta per i tuoi campi?</h4>
+          <div class="field-row">
+            <label class="field"><span>Numero di campioni</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Paese</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Colture (facoltativo)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Chiedi un'offerta</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Grazie. Ti invieremo un'offerta scritta.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Grazie. Abbiamo ricevuto la tua richiesta.</h3><p>Risponderemo all'indirizzo indicato entro un giorno lavorativo.</p>
+        <ol class="done-next"><li>Entro un giorno lavorativo rispondiamo con il referto o un'offerta scritta.</li><li>Confermi, spedisci i campioni e ricevi il tuo referto.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Paga l'ordine <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

@@ -39,7 +39,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué análisis biológico de suelo identifica los patógenos del suelo?","acceptedAnswer":{"@type":"Answer","text":"Solo los análisis que leen ADN. Un panel PCR o qPCR dirigido detecta los patógenos para los que se diseñó. La secuenciación de ADN de toda la comunidad del suelo nombra, por especie, los patógenos que de verdad se encuentran. Los análisis de respiración, microBIOMETER, microscopía y PLFA miden actividad, biomasa o grandes grupos y no nombran especies de patógenos."}},{"@type":"Question","name":"¿Qué diferencia hay entre un análisis PLFA, uno de respiración y uno de ADN del suelo?","acceptedAnswer":{"@type":"Answer","text":"Un análisis de respiración (pico de CO2) mide lo activa que está la vida del suelo. Un análisis PLFA mide cuánta biomasa microbiana viva hay, por grandes grupos como bacterias y hongos. Un análisis de ADN identifica qué organismos están presentes, especie por especie, patógenos incluidos."}},{"@type":"Question","name":"¿Cuánto cuesta un análisis biológico de suelo en Europa?","acceptedAnswer":{"@type":"Answer","text":"Precios publicados, leídos el 15 de diciembre de 2026: una evaluación de nematodos en METK, Estonia, cuesta 80&nbsp;€ más impuestos por muestra; LAMMC, Lituania, ofrece un recuento de colonias de bacterias a 9,92&nbsp;€ y secuenciación 16S o ITS a 140,50&nbsp;€, ambos sin IVA; Biome Makers ofrece el BeCrop Test a 199&nbsp;€. Eurofins, SEQme, NexBio y Soilytix no publican precio. BioFiling Next cuesta 169&nbsp;€ por muestra con 6 o más muestras, 179&nbsp;€ con 4 o 5 y 189&nbsp;€ con 1 a 3, sin IVA."}},{"@type":"Question","name":"¿Basta un análisis microBIOMETER para comprobar la salud del suelo?","acceptedAnswer":{"@type":"Answer","text":"Mide la biomasa microbiana total y la relación entre hongos y bacterias en la propia explotación en unos 20 minutos. No identifica organismos. Un estudio independiente de 2025 lo encontró aceptable para la biomasa total, pero no concordante con el PLFA en la relación entre hongos y bacterias."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Análisis biológicos de suelo comparados: ¿cuál te dice qué amenaza tu cultivo?","description":"Siete análisis biológicos de suelo comparados: respiración, microBIOMETER, microscopía, PLFA, cultivo, PCR y ADN. Qué mide cada uno, cuáles nombran patógenos y precios publicados.","image":"https://www.biofiling.eu/img/share-en.png","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"es","mainEntityOfPage":"https://www.biofiling.eu/es/analisis-biologico-suelo-comparado/","author":{"@id":"https://www.biofiling.eu/#organization"},"publisher":{"@id":"https://www.biofiling.eu/#organization"},"about":{"@id":"https://www.biofiling.eu/#product"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BioFiling","item":"https://www.biofiling.eu/es/"},{"@type":"ListItem","position":2,"name":"Análisis biológicos de suelo comparados","item":"https://www.biofiling.eu/es/analisis-biologico-suelo-comparado/"}]}]}</script>
 </head>
@@ -128,6 +128,63 @@
 
     <p class="foot">BioFiling™ de GreenClinic LifeScience. Vendedor: GNerdiX OÜ, código de registro 12933228, IVA EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Detectar un organismo en el suelo no significa por sí solo una enfermedad activa de las plantas.</p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Pide un informe de ejemplo, una oferta o una respuesta.</h2>
+      <p class="band-p">Para empezar basta con una dirección de correo. En este paso no hay ningún pago. Cómo usamos tu dirección: <a href="/es/aviso-de-privacidad/">aviso de privacidad</a>.</p>
+      <ol class="order-next">
+        <li>Envías tu solicitud.</li>
+        <li>Te respondemos por correo electrónico con el informe o una oferta por escrito.</li>
+        <li>Confirmas, envías las muestras y recibes tu informe.</li>
+      </ol>
+      <p class="order-alt">¿Prefieres correo electrónico o teléfono? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Enviando…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Pedir o preguntar</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Quiero un informe de ejemplo</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Quiero pedir el análisis</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Tengo una pregunta</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Número de muestras</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>País</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Cultivos (opcional)</span><input name="crop" type="text"></label>
+        <label class="field"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Tu pregunta</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Acepto que GNerdiX OÜ guarde mi dirección de correo electrónico y se ponga en contacto conmigo por correo electrónico sobre el análisis de suelo BioFiling: ofertas, precios y novedades. Puedo retirar este consentimiento en cualquier momento, respondiendo a cualquier correo electrónico o escribiendo a my@gnerdix.com. <a class="textlink" href="/es/aviso-de-privacidad/" target="_blank" rel="noopener">Aviso de privacidad</a>. Esta es una traducción. La versión en inglés es jurídicamente vinculante.</span></label>
+        <label class="hp" aria-hidden="true">Sitio web <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Quiero el informe</span><span class="l-order">Enviar solicitud</span><span class="l-question">Enviar pregunta</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Tu programa de correo se ha abierto con la solicitud rellenada. Envía ese mensaje para completar la solicitud. Si no se ha abierto nada, escribe a my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>No se ha podido enviar el formulario. Escríbenos por correo electrónico.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Escribir un correo <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Gracias. Aquí tienes el informe.</h3><p>Puedes abrir ya el informe de ejemplo completo. También te escribiremos a la dirección indicada.</p></div>
+        <div class="unsent-only order-fail"><p>No se ha podido enviar el formulario. Escríbenos por correo electrónico.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Escribir un correo <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Mira cómo será tu informe <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>¿Quieres una oferta para tus parcelas?</h4>
+          <div class="field-row">
+            <label class="field"><span>Número de muestras</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>País</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Cultivos (opcional)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Pedir una oferta</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Gracias. Te enviaremos una oferta por escrito.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Gracias. Hemos recibido tu solicitud.</h3><p>Te responderemos a la dirección indicada en un día laborable.</p>
+        <ol class="done-next"><li>En un día laborable te respondemos con el informe o una oferta por escrito.</li><li>Confirmas, envías las muestras y recibes tu informe.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Pagar el pedido <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

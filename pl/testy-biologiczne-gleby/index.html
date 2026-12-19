@@ -39,7 +39,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Który test biologiczny gleby identyfikuje patogeny glebowe?","acceptedAnswer":{"@type":"Answer","text":"Tylko testy, które odczytują DNA. Celowany panel PCR lub qPCR wykrywa patogeny, na które został zbudowany. Sekwencjonowanie DNA całej społeczności organizmów glebowych wskazuje gatunkowo patogeny, które faktycznie znaleziono. Testy oddychania, microBIOMETER, mikroskopia i PLFA mierzą aktywność, biomasę lub szerokie grupy i nie wskazują gatunków patogenów."}},{"@type":"Question","name":"Czym różni się test PLFA, test oddychania i test DNA gleby?","acceptedAnswer":{"@type":"Answer","text":"Test oddychania (wyrzut CO2) mierzy, jak aktywne jest życie w glebie. Test PLFA mierzy, ile jest żywej biomasy mikroorganizmów, według szerokich grup, takich jak bakterie i grzyby. Test DNA wskazuje, jakie organizmy są obecne, gatunek po gatunku, w tym patogeny."}},{"@type":"Question","name":"Ile kosztuje badanie biologiczne gleby w Europie?","acceptedAnswer":{"@type":"Answer","text":"Ceny opublikowane i odczytane 15 grudnia 2026: ocena nicieni w METK w Estonii kosztuje 80 € plus podatek za próbkę; LAMMC na Litwie podaje liczbę kolonii bakterii za 9,92 € i sekwencjonowanie 16S lub ITS za 140,50 €, obie kwoty bez VAT; Biome Makers podaje test BeCrop za 199 €. Eurofins, SEQme, NexBio i Soilytix nie publikują ceny. BioFiling Next kosztuje 169 € za próbkę od 6 próbek, 179 € przy 4 lub 5 i 189 € przy 1–3, bez VAT."}},{"@type":"Question","name":"Czy test microBIOMETER wystarczy do oceny zdrowia gleby?","acceptedAnswer":{"@type":"Answer","text":"Mierzy całkowitą biomasę mikroorganizmów i stosunek grzybów do bakterii na miejscu w gospodarstwie w około 20 minut. Nie identyfikuje organizmów. Niezależne badanie z 2025 roku uznało go za wystarczający dla całkowitej biomasy, ale niezgodny z PLFA co do stosunku grzybów do bakterii."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Testy biologiczne gleby w porównaniu: który pokaże, co zagraża Twojej uprawie?","description":"Siedem rodzajów badań biologicznych gleby w porównaniu: oddychanie, microBIOMETER, mikroskopia, PLFA, posiewy, panele PCR i sekwencjonowanie DNA. Co mierzy każde, które wskazują patogeny, ceny opublikowane i odczytane 15 grudnia 2026.","image":"https://www.biofiling.eu/img/share-en.png","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"pl","mainEntityOfPage":"https://www.biofiling.eu/pl/testy-biologiczne-gleby/","author":{"@id":"https://www.biofiling.eu/#organization"},"publisher":{"@id":"https://www.biofiling.eu/#organization"},"about":{"@id":"https://www.biofiling.eu/#product"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"BioFiling","item":"https://www.biofiling.eu/pl/"},{"@type":"ListItem","position":2,"name":"Testy biologiczne gleby w porównaniu","item":"https://www.biofiling.eu/pl/testy-biologiczne-gleby/"}]}]}</script>
 </head>
@@ -128,6 +128,63 @@
 
     <p class="foot">BioFiling™ – produkt GreenClinic LifeScience. Sprzedawca: GNerdiX OÜ, kod rejestrowy 12933228, VAT EE101910280, Juhkentali 8, 10132 Tallinn, Estonia. Wykrycie organizmu w glebie samo w sobie nie oznacza aktywnej choroby roślin.</p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Poproś o przykładowy raport, ofertę lub odpowiedź.</h2>
+      <p class="band-p">Do rozpoczęcia wystarczy jeden adres. Na tym etapie nie ma płatności. Jak wykorzystujemy Twój adres: <a href="/pl/polityka-prywatnosci/">informacja o prywatności</a> (po angielsku).</p>
+      <ol class="order-next">
+        <li>Wysyłasz zapytanie.</li>
+        <li>Odpowiadamy e-mailem, przesyłając raport lub pisemną ofertę.</li>
+        <li>Potwierdzasz, wysyłasz próbki i otrzymujesz swój raport.</li>
+      </ol>
+      <p class="order-alt">Wolisz e-mail lub telefon? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Wysyłanie…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Zamów lub zapytaj</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Proszę o przykładowy raport</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Chcę zamówić analizę</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Mam pytanie</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Liczba próbek</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Kraj</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Uprawy (opcjonalnie)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Twoje pytanie</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Zgadzam się, aby GNerdiX OÜ przechowywała mój adres e-mail i kontaktowała się ze mną e-mailem w sprawie analizy gleby BioFiling: oferty, ceny i nowości. Mogę wycofać tę zgodę w każdej chwili, odpowiadając na dowolny e-mail lub pisząc na my@gnerdix.com. <a class="textlink" href="/pl/polityka-prywatnosci/" target="_blank" rel="noopener">Informacja o prywatności</a>. To jest tłumaczenie. Wersja angielska jest prawnie wiążąca.</span></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Proszę o raport</span><span class="l-order">Wyślij zapytanie</span><span class="l-question">Wyślij pytanie</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Twój program pocztowy otworzył się z wypełnionym zapytaniem. Wyślij tę wiadomość, aby zakończyć zgłoszenie. Jeśli nic się nie otworzyło, napisz na my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Nie udało się wysłać formularza. Napisz do nas e-mailem.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Napisz e-mail <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Dziękujemy. Oto raport.</h3><p>Pełny przykładowy raport możesz otworzyć już teraz. Napiszemy też na podany adres.</p></div>
+        <div class="unsent-only order-fail"><p>Nie udało się wysłać formularza. Napisz do nas e-mailem.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Napisz e-mail <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/pl/" target="_blank" rel="noopener">Zobacz, jak będzie wyglądał Twój raport <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Chcesz ofertę dla swoich pól?</h4>
+          <div class="field-row">
+            <label class="field"><span>Liczba próbek</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Kraj</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Uprawy (opcjonalnie)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Poproś o ofertę</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Dziękujemy. Wyślemy pisemną ofertę.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Dziękujemy. Twoje zapytanie dotarło.</h3><p>Odpowiemy na podany adres w ciągu jednego dnia roboczego.</p>
+        <ol class="done-next"><li>W ciągu jednego dnia roboczego odpowiadamy raportem lub pisemną ofertą.</li><li>Potwierdzasz, wysyłasz próbki i otrzymujesz swój raport.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Zapłać za zamówienie <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

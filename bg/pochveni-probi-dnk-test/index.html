@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Колко точки съставят една почвена проба?","acceptedAnswer":{"@type":"Answer","text":"3 до 12 точки в един и същ блок отиват в един контейнер или торбичка: това е една проба за това поле. Ориентир: 1 ха 5 точки, 2 до 5 ха 7, 6 до 10 ха 10, 11 до 50 ха 15, 51 до 100 ха 20."}},{"@type":"Question","name":"На каква дълбочина да взема почвена проба за ДНК тест?","acceptedAnswer":{"@type":"Answer","text":"Почва от 3 до 10 см заедно с растителните остатъци в нея, около 5 мл на точка."}},{"@type":"Question","name":"Нужен ли ми е специален комплект за вземане на проби?","acceptedAnswer":{"@type":"Answer","text":"Не. Достатъчни са стерилен контейнер за урина от всяка аптека или стерилна торбичка, нови еднократни ръкавици, маркер и чиста лопатка или шпатула."}},{"@type":"Question","name":"Къде да изпратя почвената проба?","acceptedAnswer":{"@type":"Answer","text":"Само в една посока до най-близкия пункт за прием на проби; адресът му пристига с потвърждението на поръчката."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как се вземат почвени проби за ДНК тест","description":"Как се вземат почвени проби за ДНК анализ на почвения микробиом: какво ви трябва, къде и на каква дълбочина, колко точки на поле и къде да ги изпратите. Седем стъпки.","image":"https://www.biofiling.eu/img/share-en.png","inLanguage":"bg","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"GreenClinic LifeScience","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"publisher":{"@type":"Organization","name":"GreenClinic LifeScience","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"mainEntityOfPage":"https://www.biofiling.eu/bg/pochveni-probi-dnk-test/"}</script>
 </head>
@@ -79,6 +79,63 @@
     <p class="foot">BioFiling™ от GreenClinic LifeScience. Продавач: GNerdiX OÜ, рег. код 12933228, ДДС EE101910280, Juhkentali 8, 10132 Tallinn, Естония. Откриването на организъм в почвата само по себе си не доказва активно заболяване на растенията.</p>
   </div>
 
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Получете примерния доклад, оферта или отговор.</h2>
+      <p class="band-p">Достатъчен е един адрес, за да започнете. Без плащане на тази стъпка. Как използваме имейла ви: <a href="/bg/politika-poveritelnost/">политика за поверителност</a>.</p>
+      <ol class="order-next">
+        <li>Изпращате запитването.</li>
+        <li>Отговаряме по имейл с доклада или с писмена оферта.</li>
+        <li>Потвърждавате, изпращате пробите и получавате доклада си.</li>
+      </ol>
+      <p class="order-alt">Предпочитате имейл или телефон? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Изпращане…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Поръчка или въпрос</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Изпратете ми примерния доклад</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Искам да поръчам анализ</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Имам въпрос</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Брой проби</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Държава</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Култури (по желание)</span><input name="crop" type="text"></label>
+        <label class="field"><span>Имейл</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Вашият въпрос</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Давам съгласие GNerdiX OÜ да съхранява моя имейл адрес и да се свързва с мен по имейл във връзка с анализа на почвата BioFiling: оферти, цени и новини. Мога да оттегля това съгласие по всяко време, като отговоря на който и да е имейл или пиша на my@gnerdix.com. <a class="textlink" href="/bg/politika-poveritelnost/" target="_blank" rel="noopener">Политика за поверителност</a>. Това е превод. Английската версия е юридически обвързваща.</span></label>
+        <label class="hp" aria-hidden="true">Уебсайт <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Изпратете ми доклада</span><span class="l-order">Изпратете запитване</span><span class="l-question">Изпратете въпрос</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Пощенската ви програма се отвори със запълнено запитване. Изпратете този имейл, за да го завършите. Ако нищо не се е отворило, пишете на my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Формулярът не можа да бъде изпратен. Моля, пишете ни по имейл.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Напишете имейл <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Благодарим. Ето докладът.</h3><p>Можете да отворите пълния примерен доклад сега. Ще пишем и на вашия адрес.</p></div>
+        <div class="unsent-only order-fail"><p>Формулярът не можа да бъде изпратен. Моля, пишете ни по имейл.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Напишете имейл <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Вижте как ще изглежда вашият доклад <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Искате ли оферта за вашите полета?</h4>
+          <div class="field-row">
+            <label class="field"><span>Брой проби</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Държава</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Култури (по желание)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Поискайте оферта</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Благодарим. Ще ви изпратим писмена оферта.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Благодарим. Запитването ви пристигна.</h3><p>Ще отговорим на адреса, който сте посочили, в рамките на един работен ден.</p>
+        <ol class="done-next"><li>Отговаряме в рамките на един работен ден с доклада или с писмена оферта.</li><li>Потвърждавате, изпращате пробите и получавате доклада си.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Платете поръчката <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

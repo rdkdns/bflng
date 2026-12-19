@@ -38,7 +38,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261217a">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css?v=20261218b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Koľko bodov tvorí jednu vzorku pôdy?","acceptedAnswer":{"@type":"Answer","text":"3 až 12 bodov v&nbsp;rovnakom bloku patrí do jednej nádobky alebo vrecka: to je jedna vzorka pre dané pole. Orientačne: 1&nbsp;ha 5 bodov, 2 až 5&nbsp;ha 7, 6 až 10&nbsp;ha 10, 11 až 50&nbsp;ha 15, 51 až 100&nbsp;ha 20."}},{"@type":"Question","name":"Z&nbsp;akej hĺbky odoberať vzorku pôdy na DNA rozbor?","acceptedAnswer":{"@type":"Answer","text":"Pôda z&nbsp;hĺbky 3 až 10&nbsp;cm spolu s&nbsp;rastlinnými zvyškami v&nbsp;nej, asi 5&nbsp;ml na jeden bod."}},{"@type":"Question","name":"Potrebujem špeciálnu odberovú súpravu?","acceptedAnswer":{"@type":"Answer","text":"Nie. Stačí sterilná nádobka na moč z&nbsp;ktorejkoľvek lekárne alebo sterilné vrecko, nové jednorazové rukavice, fixka a&nbsp;čistá lopatka alebo špachtľa."}},{"@type":"Question","name":"Kam pošlem vzorku pôdy?","acceptedAnswer":{"@type":"Answer","text":"Jednosmerne na najbližšie zberné miesto vzoriek; jeho adresa je v&nbsp;potvrdení vašej objednávky."}}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ako odobrať vzorku pôdy na DNA rozbor","description":"Ako odobrať vzorku pôdy na DNA rozbor mikrobiómu pôdy: čo potrebujete, kde a&nbsp;z&nbsp;akej hĺbky odoberať, koľko bodov na pole a&nbsp;kam vzorku poslať. Sedem krokov.","image":"https://www.biofiling.eu/img/share-en.png","inLanguage":"sk","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Organization","name":"GreenClinic LifeScience","url":"https://www.biofiling.eu/","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"publisher":{"@type":"Organization","name":"GreenClinic LifeScience","sameAs":["https://www.wikidata.org/wiki/Q142628937"]},"mainEntityOfPage":"https://www.biofiling.eu/sk/odber-vzorky-pody-dna/"}</script>
 </head>
@@ -79,6 +79,63 @@
     <p class="foot">BioFiling™ od GreenClinic LifeScience. Predávajúci: GNerdiX OÜ, reg. č. 12933228, IČ DPH EE101910280, Juhkentali 8, 10132 Tallinn, Estónsko. Zistenie organizmu v&nbsp;pôde samo osebe nepreukazuje aktívne ochorenie rastliny.</p>
   </div>
 
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Získajte ukážkovú správu, ponuku alebo odpoveď.</h2>
+      <p class="band-p">Na začiatok stačí jedna adresa. V&nbsp;tomto kroku sa neplatí. Ako používame váš e-mail: <a href="/sk/zasady-ochrany-osobnych-udajov/">zásady ochrany osobných údajov</a>.</p>
+      <ol class="order-next">
+        <li>Pošlete nám požiadavku.</li>
+        <li>Odpovieme vám e-mailom so správou alebo písomnou ponukou.</li>
+        <li>Potvrdíte, pošlete vzorky a&nbsp;dostanete svoju správu.</li>
+      </ol>
+      <p class="order-alt">Radšej e-mail alebo telefón? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Odosielam…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Objednať alebo sa opýtať</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Pošlite mi ukážkovú správu</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Chcem objednať analýzu</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Mám otázku</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Počet vzoriek</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Krajina</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Plodiny (nepovinné)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Vaša otázka</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Súhlasím s tým, že GNerdiX OÜ uchováva moju e-mailovú adresu a kontaktuje ma e-mailom ohľadom rozboru pôdy BioFiling: ponuky, ceny a novinky. Tento súhlas môžem kedykoľvek odvolať odpoveďou na ľubovoľný e-mail alebo napísaním na my@gnerdix.com. <a class="textlink" href="/sk/zasady-ochrany-osobnych-udajov/" target="_blank" rel="noopener">Zásady ochrany osobných údajov</a>. Toto je preklad. Anglická verzia je právne záväzná.</span></label>
+        <label class="hp" aria-hidden="true">Webová stránka <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Pošlite mi správu</span><span class="l-order">Odoslať požiadavku</span><span class="l-question">Odoslať otázku</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Váš poštový program sa otvoril s&nbsp;vyplnenou požiadavkou. Odošlite ten e-mail, aby ste ju dokončili. Ak sa nič neotvorilo, napíšte na my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Formulár sa nepodarilo odoslať. Napíšte nám, prosím, e-mail.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Napísať e-mail <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Ďakujeme. Tu je správa.</h3><p>Úplnú ukážkovú správu si môžete otvoriť hneď. Napíšeme aj na vašu adresu.</p></div>
+        <div class="unsent-only order-fail"><p>Formulár sa nepodarilo odoslať. Napíšte nám, prosím, e-mail.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Napísať e-mail <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/" target="_blank" rel="noopener">Pozrite si, ako bude vyzerať vaša správa <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Chcete ponuku pre svoje polia?</h4>
+          <div class="field-row">
+            <label class="field"><span>Počet vzoriek</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Krajina</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Plodiny (nepovinné)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Požiadať o&nbsp;ponuku</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Ďakujeme. Pošleme vám písomnú ponuku.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Ďakujeme. Vaša požiadavka k&nbsp;nám dorazila.</h3><p>Odpovieme na adresu, ktorú ste uviedli, do jedného pracovného dňa.</p>
+        <ol class="done-next"><li>Do jedného pracovného dňa odpovieme správou alebo písomnou ponukou.</li><li>Potvrdíte, pošlete vzorky a&nbsp;dostanete svoju správu.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Zaplatiť objednávku <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">
