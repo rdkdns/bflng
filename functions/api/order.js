@@ -13,7 +13,7 @@
 // shows its "email us" fallback with the mailto link, so no request is lost.
 
 import { NOTICE_TO, BUYER_REPLY_TO, sendBrevo, buyerLetter, buyerLetterHtml } from '../_brevo.js';
-import { LANGS, ackLetterParts } from '../_texts.js';
+import { pickLang, ackLetterParts } from '../_texts.js';
 import { sendToCrm, sendToSheet } from '../_deliver.js';
 
 const INTENTS = { order: 'Order', report: 'Sample report request', question: 'Question' };
@@ -109,13 +109,13 @@ export async function onRequestPost({ request, env }) {
   // (d) The acknowledgement to the buyer, only with the Brevo key, best effort: a failure is only logged.
   if (env.BREVO_API_KEY) {
     try {
-      const parts = ackLetterParts(LANGS.indexOf(lang) >= 0 ? lang : 'en', intent, stage, samples);
+      const parts = ackLetterParts(pickLang(lang), intent, stage, samples);
       await sendBrevo(env, {
         to: [{ email }],
         replyTo: BUYER_REPLY_TO,
         subject: parts.subject,
         text: buyerLetter(parts.t, parts.lines),
-        html: buyerLetterHtml(parts.t, parts.lines, LANGS.indexOf(lang) >= 0 ? lang : 'en'),
+        html: buyerLetterHtml(parts.t, parts.lines, pickLang(lang)),
         tags: ['bf-request'],
       });
     } catch (err) {
