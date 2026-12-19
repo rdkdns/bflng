@@ -48,3 +48,60 @@
 
 /sample-report/tr/page-5.webp
   X-Robots-Tag: noindex
+
+# German sample report (same rule)
+/sample-report/de/BioFiling-Next-Beispielbericht.pdf
+  X-Robots-Tag: noindex
+
+/sample-report/de/page-1.webp
+  X-Robots-Tag: noindex
+
+/sample-report/de/page-2.webp
+  X-Robots-Tag: noindex
+
+/sample-report/de/page-3.webp
+  X-Robots-Tag: noindex
+
+/sample-report/de/page-4.webp
+  X-Robots-Tag: noindex
+
+/sample-report/de/page-5.webp
+  X-Robots-Tag: noindex
+
+# Polish sample report (same rule)
+/sample-report/pl/BioFiling-Next-przykladowy-raport.pdf
+  X-Robots-Tag: noindex
+
+/sample-report/pl/page-1.webp
+  X-Robots-Tag: noindex
+
+/sample-report/pl/page-2.webp
+  X-Robots-Tag: noindex
+
+/sample-report/pl/page-3.webp
+  X-Robots-Tag: noindex
+
+/sample-report/pl/page-4.webp
+  X-Robots-Tag: noindex
+
+/sample-report/pl/page-5.webp
+  X-Robots-Tag: noindex
+
+# Ukrainian sample report (same rule)
+/sample-report/uk/BioFiling-Next-zrazok-zvitu.pdf
+  X-Robots-Tag: noindex
+
+/sample-report/uk/page-1.webp
+  X-Robots-Tag: noindex
+
+/sample-report/uk/page-2.webp
+  X-Robots-Tag: noindex
+
+/sample-report/uk/page-3.webp
+  X-Robots-Tag: noindex
+
+/sample-report/uk/page-4.webp
+  X-Robots-Tag: noindex
+
+/sample-report/uk/page-5.webp
+  X-Robots-Tag: noindex
