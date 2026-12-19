@@ -83,10 +83,10 @@ b,strong{font-weight:700}
 
 /* phone bottom bar: on every page */
 .bar-bottom{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line)}
-.bar-price{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-.bar-price strong{font-size:16px;font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-price{display:flex;flex-direction:column;line-height:1.25;flex:1 1 0%;min-width:min(168px,46vw)}
+.bar-price strong{font-size:16px;font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums}
 .bar-price small{font-size:13px;color:var(--muted)}
-.bar-bottom .btn{flex:none}
+.bar-bottom .btn{flex:0 1 auto}
 
 /* footer: identical on every page */
 .site-foot{background:var(--forest);color:rgba(255,255,255,.8);padding:44px 0 calc(100px + env(safe-area-inset-bottom));font-size:15px}

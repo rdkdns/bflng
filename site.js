@@ -123,6 +123,9 @@
       .catch(function () { return false; });
   }
 
+  // The sample report pages open for this browser once the request has arrived (the same key their own sign-up sets).
+  function openReport() { try { localStorage.setItem('bf_report_ok', '1'); } catch (e) {} }
+
   function mailtoFallback(intent) {
     var body = 'Type: ' + intent + '\nNumber of samples: ' + val(form, 'samples') + '\nCountry: ' + val(form, 'country') +
       '\nCrops: ' + val(form, 'crop') + '\n\n' + val(form, 'message');
@@ -193,7 +196,7 @@
           if (++tries > 3) return;
           setTimeout(function () {
             send(payload).then(function (done) {
-              if (done) { track('form_ok', 'report-retry'); sentEmail = payload.email; box.classList.remove('is-unsent'); }
+              if (done) { track('form_ok', 'report-retry'); openReport(); sentEmail = payload.email; box.classList.remove('is-unsent'); }
               else retry();
             });
           }, tries * 8000);
@@ -207,6 +210,7 @@
         return;
       }
       track('form_ok', intent);
+      if (intent === 'report') openReport();
       sentEmail = val(form, 'email');
       form.hidden = true;
       var done = document.getElementById(intent === 'report' ? 'done-report' : 'done-order');
