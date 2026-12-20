@@ -32,10 +32,21 @@
   };
   try { if (document.referrer) source.referrer = new URL(document.referrer).hostname; } catch (e) {}
 
+  // Labels of the page itself, never of the visitor: <body data-country="PT" data-province="alentejo">.
+  var country = document.body.getAttribute('data-country') || '';
+  var province = document.body.getAttribute('data-province') || '';
+
+  // Our own counter only (/api/e): nothing stored in the browser, nothing about the person.
+  function count(step, where) {
+    try {
+      var body = JSON.stringify({ step: step, lang: lang, path: location.pathname, where: where || '', country: country, province: province });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/e', new Blob([body], { type: 'application/json' }));
+    } catch (e) { /* counting must never break the page */ }
+  }
+
   function track(step, where) {
     try {
-      var body = JSON.stringify({ step: step, lang: lang, path: location.pathname, where: where || '' });
-      if (navigator.sendBeacon) navigator.sendBeacon('/api/e', new Blob([body], { type: 'application/json' }));
+      count(step, where);
       if (window.gtag && step !== 'view') {
         window.gtag('event', step, { page_language: lang, page_path: location.pathname, where: where || '' });
       }
@@ -55,6 +66,35 @@
   }
 
   var form = document.getElementById('order-form');
+
+  // Which button or link was clicked: pay (Stripe), sample report, order (prices or order form), read more.
+  // A link may name its own kind with data-click="order|sample|more".
+  function clickKind(a) {
+    var named = a.getAttribute('data-click');
+    if (named === 'order' || named === 'sample' || named === 'more') return named;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('buy.stripe.com') >= 0 || href.indexOf('/api/checkout') >= 0) return 'pay';
+    var intent = a.getAttribute('data-intent-link');
+    if (intent === 'report' || /^\/(?:[a-z]{2}\/)?sample-report\//.test(a.pathname)) return 'sample';
+    var otherPage = a.pathname !== location.pathname;
+    if (a.hash && otherPage && !a.classList.contains('btn')) return 'more';
+    if (intent === 'order' || a.hash === '#pricing' || a.hash === '#order') return 'order';
+    return '';
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var kind = clickKind(a);
+    if (kind) count(kind + '_click', a.getAttribute('data-where') || (a.hash || a.pathname).slice(0, 20));
+  }, true);
+
+  // The request form came on screen (counted once a page).
+  if (form && 'IntersectionObserver' in window) {
+    var formSeen = new IntersectionObserver(function (entries) {
+      if (entries.some(function (en) { return en.isIntersecting; })) { count('form_view'); formSeen.disconnect(); }
+    }, { threshold: 0.2 });
+    formSeen.observe(form);
+  }
 
   document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function () { track('mail_click', a.href.slice(0, 3)); });
