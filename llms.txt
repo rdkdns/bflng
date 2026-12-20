@@ -31,6 +31,15 @@ Facts (as of 19 December 2026):
 - [Polish](https://www.biofiling.eu/pl/), [German](https://www.biofiling.eu/de/), [Ukrainian](https://www.biofiling.eu/uk/), [Spanish](https://www.biofiling.eu/es/), [Portuguese](https://www.biofiling.eu/pt/), [Italian](https://www.biofiling.eu/it/), [Greek](https://www.biofiling.eu/el/), [French](https://www.biofiling.eu/fr/), [Maltese](https://www.biofiling.eu/mt/), [Irish](https://www.biofiling.eu/ga/), [Welsh](https://www.biofiling.eu/cy/), [Catalan](https://www.biofiling.eu/ca/), [Basque](https://www.biofiling.eu/eu/), [Galician](https://www.biofiling.eu/gl/), [Dutch](https://www.biofiling.eu/nl/), [Croatian](https://www.biofiling.eu/hr/), [Slovenian](https://www.biofiling.eu/sl/), [Bulgarian](https://www.biofiling.eu/bg/), [Romanian](https://www.biofiling.eu/ro/), [Hungarian](https://www.biofiling.eu/hu/), [Czech](https://www.biofiling.eu/cs/), [Slovak](https://www.biofiling.eu/sk/), [Lithuanian](https://www.biofiling.eu/lt/), [Latvian](https://www.biofiling.eu/lv/), [Estonian](https://www.biofiling.eu/et/), [Swedish](https://www.biofiling.eu/sv/), [Danish](https://www.biofiling.eu/da/), [Finnish](https://www.biofiling.eu/fi/), [Norwegian](https://www.biofiling.eu/nb/)
 
 - [How to take a soil sample for a DNA test: seven steps](https://www.biofiling.eu/soil-sampling-dna-test/)
+- [Alacant, Espanya: Phytophthora i altres patògens · cítrics 30 427 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-alicante/)
+- [Barcelona, Espanya: Fusarium i altres patògens · ordi 37 885 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-barcelona/)
+- [Castelló, Espanya: Phytophthora i altres patògens · cítrics 31 425 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-castellon/)
+- [Espanya: Fusarium i altres patògens · ordi 2 788 712 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-espanya/)
+- [Girona, Espanya: Fusarium i altres patògens · ordi 21 737 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-girona/)
+- [Illes Balears, Espanya: Fusarium i altres patògens · ordi 21 667 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-illes-balears/)
+- [Lleida, Espanya: Fusarium i altres patògens · ordi 105 905 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-lleida/)
+- [Tarragona, Espanya: Verticillium i altres patògens · olivera 59 182 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-tarragona/)
+- [València, Espanya: Phytophthora i altres patògens · cítrics 83 723 ha (català)](https://www.biofiling.eu/ca/analisi-del-sol-valencia/)
 
 ## Turnaround
 - Usually 3 to 4 weeks from the day we receive your sample, at most 6 weeks.
