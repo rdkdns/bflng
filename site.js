@@ -2,7 +2,7 @@
    real test request; then build with `build-v4.ps1 -FormMode api`. In mail mode the form opens the visitor's own
    mail program (mailto:), calls no server and stores nothing.
    BioFiling page script (v4): two-step request form, cookie-free step counting.
-   No cookies, no storage, no third parties. Safe on pages that have no form. */
+   Optional analytics cookies require consent. Safe on pages that have no form. */
 (function () {
   var lang = document.documentElement.lang || 'en';
   var GA_ID = 'G-7Y63K9LB4L';
@@ -12,6 +12,75 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    // Optional analytics only. Advertising stays denied.
+    (function consentControl() {
+      var key = 'biofiling.analytics.v1', saved, ttl = 180 * 86400000;
+      try {
+        var record = JSON.parse(localStorage.getItem(key));
+        if (record && typeof record.allow === 'boolean' && record.until > Date.now() && record.until <= Date.now()+ttl) saved = record.allow;
+      } catch (_) {}
+      if (saved === true) window.gtag('consent','update',{analytics_storage:'granted'});
+      var copy = {
+        en:'Allow Google Analytics cookies to measure site use?|Accept|Decline',
+        uk:'Дозволити файли cookie Google Analytics для аналізу відвідуваності сайту?|Прийняти|Відхилити',
+        fr:'Autoriser les cookies Google Analytics pour mesurer la fréquentation du site ?|Accepter|Refuser',
+        de:'Google Analytics-Cookies zur Messung der Websitenutzung zulassen?|Akzeptieren|Ablehnen',
+        pl:'Zezwolić na pliki cookie Google Analytics do pomiaru ruchu w witrynie?|Akceptuję|Odrzucam',
+        es:'¿Permitir cookies de Google Analytics para medir el uso del sitio?|Aceptar|Rechazar',
+        it:'Consentire i cookie di Google Analytics per misurare le visite al sito?|Accetta|Rifiuta',
+        pt:'Permitir cookies do Google Analytics para medir visitas ao site?|Aceitar|Recusar',
+        nl:'Google Analytics-cookies toestaan om sitegebruik te meten?|Accepteren|Weigeren',
+        sv:'Tillåt Google Analytics-kakor för att mäta besök?|Tillåt|Avvisa',
+        fi:'Sallitko Google Analytics -evästeet kävijämäärien mittaamiseen?|Hyväksy|Hylkää',
+        nb:'Tillate Google Analytics-informasjonskapsler for besøksstatistikk?|Godta|Avslå',
+        da:'Tillad Google Analytics-cookies til besøgsstatistik?|Acceptér|Afvis',
+        cs:'Povolit cookies Google Analytics pro měření návštěvnosti?|Přijmout|Odmítnout',
+        sk:'Povoliť cookies Google Analytics na meranie návštevnosti?|Prijať|Odmietnuť',
+        bg:'Разрешавате ли бисквитки на Google Analytics за измерване на посещаемостта?|Приемам|Отказвам',
+        ca:'Permetre galetes de Google Analytics per mesurar les visites?|Accepta|Rebutja',
+        cy:'Caniatáu cwcis Google Analytics i fesur ymweliadau?|Derbyn|Gwrthod',
+        el:'Να επιτρέπονται cookies Google Analytics για τη μέτρηση επισκέψεων;|Αποδοχή|Απόρριψη',
+        et:'Kas lubada külastuste mõõtmiseks Google Analyticsi küpsised?|Nõustun|Keeldun',
+        eu:'Google Analytics cookieak onartu bisitak neurtzeko?|Onartu|Baztertu',
+        ga:'An gceadaíonn tú fianáin Google Analytics chun cuairteanna a thomhas?|Glac|Diúltaigh',
+        gl:'Permitir cookies de Google Analytics para medir as visitas?|Aceptar|Rexeitar',
+        hr:'Dopustiti kolačiće Google Analytics za mjerenje posjećenosti?|Prihvati|Odbij',
+        hu:'Engedélyezi a Google Analytics sütiket a látogatottság méréséhez?|Elfogadom|Elutasítom',
+        lt:'Leisti „Google Analytics“ slapukus lankomumui matuoti?|Sutinku|Nesutinku',
+        lv:'Atļaut Google Analytics sīkfailus apmeklējumu mērīšanai?|Piekrītu|Noraidu',
+        mt:'Tippermetti cookies ta’ Google Analytics biex jitkejlu ż-żjarat?|Aċċetta|Irrifjuta',
+        ro:'Permiteți cookie-uri Google Analytics pentru măsurarea traficului?|Accept|Refuz',
+        sl:'Dovolite piškotke Google Analytics za merjenje obiska?|Sprejmi|Zavrni',
+        tr:'Ziyaretleri ölçmek için Google Analytics çerezlerine izin veriyor musunuz?|Kabul et|Reddet'
+      };
+      var words=(copy[lang.split('-')[0]]||copy.en).split('|');
+      var panel=document.createElement('aside');
+      panel.setAttribute('aria-label','Google Analytics');
+      panel.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(94vw,720px);box-sizing:border-box;background:#fff;color:#14372a;padding:16px;border:1px solid #ccdcd5;border-radius:12px;box-shadow:0 4px 24px #0002;z-index:99999;font:16px/1.5 system-ui;max-height:85vh;overflow:auto';
+      panel.textContent=words[0]+' ';
+      var privacy=document.querySelector('a[href*="/privacy/"]');
+      if(privacy){var info=document.createElement('a');info.href=privacy.href;info.textContent=privacy.textContent;info.style.textDecoration='underline';panel.appendChild(info);}
+      var actions=document.createElement('div');panel.appendChild(actions);
+      function button(label,parent,fn){
+        var b=document.createElement('button');b.type='button';b.textContent=label;
+        b.style.cssText='display:inline-block;width:auto;margin:8px 8px 0 0;padding:10px 16px;border-radius:8px;border:1px solid #14372a;background:white;color:#14372a;cursor:pointer;font:600 15px system-ui';
+        b.onclick=fn;parent.appendChild(b);return b;
+      }
+      function decide(allow){
+        window.gtag('consent','update',{analytics_storage:allow?'granted':'denied'});
+        try{localStorage.setItem(key,JSON.stringify({allow:allow,until:Date.now()+ttl}));}catch(_){}
+        if(!allow)try{document.cookie.split(';').forEach(function(pair){
+          var name=pair.split('=')[0].trim();
+          if(/^_ga(?:_|$)/.test(name))['','; Domain='+location.hostname,'; Domain=biofiling.eu'].forEach(function(domain){document.cookie=name+'=; Max-Age=0; Path=/'+domain;});
+        });}catch(_){}
+        panel.hidden=true;
+      }
+      var yes=button(words[1],actions,function(){decide(true);});
+      button(words[2],actions,function(){decide(false);});
+      panel.hidden=saved!==undefined;
+      document.body.appendChild(panel);
+      button('Cookies · Google Analytics',document.querySelector('footer')||document.body,function(){panel.hidden=false;yes.focus();});
+    })();
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { anonymize_ip: true });
     var gs = document.createElement('script');
