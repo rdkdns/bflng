@@ -20,6 +20,16 @@
     document.head.appendChild(gs);
   } catch (e) {}
 
+  // Google Tag Manager container GTM-KDRN6PN4 (Denis Radiuk, 21 Dec 2026). Loaded after the consent defaults above
+  // (all storage denied), so Google tags in the container run without cookies.
+  try {
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var gt = document.createElement('script');
+    gt.async = true;
+    gt.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KDRN6PN4';
+    document.head.appendChild(gt);
+  } catch (e) {}
+
   // Paste a payment link here when one exists. It is offered after a successful order request.
   var PAYMENT_LINK = '';
 
