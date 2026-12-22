@@ -739,3 +739,6 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 .foot-reg a span{color:rgba(255,255,255,.7);font-size:13px}
 @media(max-width:1023px){.foot-reg p{columns:3}}
 @media(max-width:699px){.foot-reg p{columns:2;column-gap:16px}}
+/* Report section: card of what the report covers, with the link to the full sample report (Denis Radiuk, 22 Dec 2026) */
+.rep-cover{display:flex;justify-content:center;align-items:flex-start;padding:18px 0 28px}
+.rep-cover .hb-card{transform:rotate(-2deg);border:1px solid var(--line)}
