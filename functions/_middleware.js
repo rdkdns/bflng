@@ -56,7 +56,7 @@ export async function onRequest({ request, env, next }) {
     if (request.method !== 'GET' || !m || !B[m[1] || 'en']) return next();
     const asked = url.searchParams.get('ab');
     const tool = /curl|python|wget/i.test(request.headers.get('User-Agent') || '');
-    const showB = asked === 'b' || (asked !== 'a' && !tool && SPLIT > 0 && (await bucket(request)) < SPLIT);
+    const showB = false; // Denis Radiuk, 22 Dec 2026: the main pages are never swapped; alternatives are separate pages
     const over = Date.now() >= HOLIDAY_END;
     if (!showB && !over) return next();
     const page = await env.ASSETS.fetch(new Request(url.origin + url.pathname));
