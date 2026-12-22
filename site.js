@@ -56,7 +56,7 @@
       var words=(copy[lang.split('-')[0]]||copy.en).split('|');
       var panel=document.createElement('aside');
       panel.setAttribute('aria-label','Google Analytics');
-      panel.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(94vw,720px);box-sizing:border-box;background:#fff;color:#14372a;padding:16px;border:1px solid #ccdcd5;border-radius:12px;box-shadow:0 4px 24px #0002;z-index:99999;font:16px/1.5 system-ui;max-height:85vh;overflow:auto';
+      panel.style.cssText='position:fixed;bottom:12px;left:12px;width:min(94vw,380px);box-sizing:border-box;background:#fff;color:#14372a;padding:12px 14px;border:1px solid #ccdcd5;border-radius:12px;box-shadow:0 4px 24px #0002;z-index:99999;font:14px/1.45 system-ui;max-height:85vh;overflow:auto';
       panel.textContent=words[0]+' ';
       var privacy=document.querySelector('a[href*="/privacy/"]');
       if(privacy){var info=document.createElement('a');info.href=privacy.href;info.textContent=privacy.textContent;info.style.textDecoration='underline';panel.appendChild(info);}
