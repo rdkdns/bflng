@@ -694,3 +694,9 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 .pb .ps{display:block;margin-top:4px;font-size:14px}
 @media(min-width:701px){.pb .pn{font-size:42px}.pb .pt{font-size:19px}.pb .ps{font-size:16px}}
 @media(min-width:900px){.hero{padding-top:32px}.hero h1{margin-bottom:16px}.hero-proof.pb{margin-top:8px}}
+.rcard-list li{grid-template-columns:minmax(0,1fr) 24px 56px 62px}
+.rcard-list li b{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--forest)}
+.rcard-list .su{display:grid;place-items:center;width:24px;height:22px;border-radius:5px;font-size:12px;font-weight:700;background:#e4e8e0;color:var(--forest)}
+.rcard-list .su-s{background:var(--forest);color:#fff}
+.rcard-list .bar span{background:#c2663a}
+@media(min-width:1024px){.rcard-list li{grid-template-columns:minmax(0,1fr) 24px 90px 66px}}
