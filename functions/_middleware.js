@@ -6,6 +6,9 @@ import { B } from './_home_b.js';
 
 const SPLIT = 0.5;
 
+// Holiday banner: taken out of both versions, for everyone, from 10 January 2027.
+const HOLIDAY_END = 1799539200000;
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 async function bucket(request) {
@@ -54,10 +57,13 @@ export async function onRequest({ request, env, next }) {
     const asked = url.searchParams.get('ab');
     const tool = /curl|python|wget/i.test(request.headers.get('User-Agent') || '');
     const showB = asked === 'b' || (asked !== 'a' && !tool && SPLIT > 0 && (await bucket(request)) < SPLIT);
-    if (!showB) return next();
+    const over = Date.now() >= HOLIDAY_END;
+    if (!showB && !over) return next();
     const page = await env.ASSETS.fetch(new Request(url.origin + url.pathname));
     if (page.status !== 200) return next();
-    const html = toB(await page.text(), m[1] || 'en');
+    let html = await page.text();
+    if (over) html = html.replace(/<!--holiday-->[\s\S]*?<!--\/holiday-->\n?/, '');
+    if (showB) html = toB(html, m[1] || 'en');
     if (!html) return next();
     const headers = new Headers(page.headers);
     ['ETag', 'Content-Length', 'Content-Encoding', 'Last-Modified'].forEach((h) => headers.delete(h));
