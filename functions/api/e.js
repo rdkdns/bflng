@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
     if (step && env.STEPS) {
       env.STEPS.writeDataPoint({
         blobs: [step, String(d.lang || '').slice(0, 5), String(d.path || '').slice(0, 96), String(d.where || '').slice(0, 20),
-          String(d.country || '').slice(0, 2), String(d.province || '').slice(0, 40)],
+          String(d.country || '').slice(0, 2), String(d.province || '').slice(0, 40), String(d.variant || '').slice(0, 1)],
         doubles: [1],
         indexes: [step],
       });

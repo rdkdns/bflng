@@ -67,7 +67,8 @@ export async function onRequestGet({ request, env }) {
   const baseLang = rawLang.slice(0, 2);
   const lang = LANGS.indexOf(rawLang) >= 0 ? rawLang : (LANGS.indexOf(baseLang) >= 0 ? baseLang : 'en');
   const code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
-  const ref = 'bf_' + lang + '_' + n;
+  const v = /^[ab]$/.test(q.get('v') || '') ? '_' + q.get('v') : ''; // home page version of the A/B test
+  const ref = 'bf_' + lang + '_' + n + v;
   const fallback = 'https://buy.stripe.com/' + (n <= 10 ? LINK[n] : MORE) + '?client_reference_id=' + ref;
 
   if (!env.STRIPE_CHECKOUT_KEY) return redirect(fallback, 302, 'payment-link:no-key');

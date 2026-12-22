@@ -69,7 +69,7 @@ export async function onRequestPost({ request, env }) {
   const meta = s.metadata || {};
   if (s.payment_status !== 'paid' || !(ref.indexOf('bf_') === 0 || meta.site === 'biofiling.eu')) return reply(200);
 
-  const m = /^bf_([a-z0-9]+)_(\d+)$/.exec(ref);
+  const m = /^bf_([a-z0-9]+)_(\d+)(?:_[ab])?$/.exec(ref);
   const lang = pickLang(m ? m[1] : String(meta.lang || ''));
   const qty = Math.max(0, parseInt(m ? m[2] : meta.qty, 10) || parseInt(meta.qty, 10) || 0);
 

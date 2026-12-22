@@ -1,6 +1,6 @@
 # BioFiling
 
-> BioFiling Next is the biological soil test that names what threatens your crop, what protects it, and what to do before you sow. A digital, DNA-based analysis of your soil microbiome, with a written conclusion for your crop. By GreenClinic LifeScience for farmers, agronomists and land owners in Europe. It names the fungi, oomycetes and bacteria found in a sample species by species, including plant pathogens and the organisms that suppress them, and gives a written interpretation for the crops the customer names.
+> BioFiling Next is the biological soil test that names what threatens your crop, what protects it, and what to do before you sow or plant, or at any time. A digital, DNA-based analysis of your soil microbiome, with a written conclusion for your crop. By GreenClinic LifeScience for farmers, agronomists and land owners in Europe. It names the fungi, oomycetes and bacteria found in a sample species by species, including plant pathogens and the organisms that suppress them, and gives a written interpretation for the crops the customer names.
 
 Facts (as of 19 December 2026):
 - Price per sample: EUR 169 for 6 or more samples, EUR 179 for 4 or 5, EUR 189 for 1 to 3. Before VAT. No minimum order. Lower prices can apply to extra-large, industrial-scale batches under agreed conditions.

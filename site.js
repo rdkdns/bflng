@@ -115,10 +115,12 @@
   var country = document.body.getAttribute('data-country') || '';
   var province = document.body.getAttribute('data-province') || '';
 
+  // A/B test of the home pages: 'b' when version B was served, 'a' on every other home page, empty elsewhere.
+  var variant = document.body.getAttribute('data-variant') || (/^\/(?:[a-z]{2}\/)?$/.test(location.pathname) ? 'a' : '');
   // Our own counter only (/api/e): nothing stored in the browser, nothing about the person.
   function count(step, where) {
     try {
-      var body = JSON.stringify({ step: step, lang: lang, path: location.pathname, where: where || '', country: country, province: province });
+      var body = JSON.stringify({ step: step, lang: lang, path: location.pathname, where: where || '', country: country, province: province, variant: variant });
       if (navigator.sendBeacon) navigator.sendBeacon('/api/e', new Blob([body], { type: 'application/json' }));
     } catch (e) { /* counting must never break the page */ }
   }
@@ -127,7 +129,7 @@
     try {
       count(step, where);
       if (window.gtag && step !== 'view') {
-        window.gtag('event', step, { page_language: lang, page_path: location.pathname, where: where || '' });
+        window.gtag('event', step, { page_language: lang, page_path: location.pathname, where: where || '', variant: variant });
       }
     } catch (e) { /* counting must never break the page */ }
   }
@@ -236,6 +238,7 @@
 
   function send(payload) {
     payload.lang = lang;
+    if (variant && !source.utm_content) source.utm_content = 'home-' + variant;
     Object.keys(source).forEach(function (k) { payload[k] = source[k]; });
     return fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return res.ok && d.ok; }); })
@@ -377,11 +380,11 @@
     if (note) { note.hidden = useApi || n <= 10; note.textContent = (!useApi && n > 10) ? more.replace('{n}', n) : ''; }
     // Euro-only checkout (6 Dec 2026): on the live site the button opens /api/checkout, which shows the price in euro only and,
     // if it cannot, sends the buyer to the same Stripe Payment Link as before. Elsewhere (previews) the Payment Link is used directly.
-    pay.href = useApi ? '/api/checkout?n=' + n + '&lang=' + encodeURIComponent(refLang) + (testCode ? '&code=' + encodeURIComponent(testCode) : '')
+    pay.href = useApi ? '/api/checkout?n=' + n + '&lang=' + encodeURIComponent(refLang) + (document.body.getAttribute('data-variant') ? '&v=b' : (/^\/(?:[a-z]{2}\/)?$/.test(location.pathname) ? '&v=a' : '')) + (testCode ? '&code=' + encodeURIComponent(testCode) : '')
                       : withRef('https://buy.stripe.com/' + (n <= 10 ? L[n] : MORE), n);
     pay.setAttribute('data-tier', tier);
-    var rows = document.querySelectorAll('table.tiers tr'), idx = n <= 3 ? 0 : n <= 5 ? 1 : 2;
-    rows.forEach(function (tr, i) { tr.classList.toggle('best', i === idx); });
+    var idx = n <= 3 ? 2 : n <= 5 ? 1 : 0; // 169 first since 22 Dec 2026
+    // The price table keeps the main price, 169, highlighted (Denis Radiuk, 22 Dec 2026); the chosen step shows in the order box.
     tierBtns.forEach(function (b, i) { b.classList.toggle('on', i === idx); b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
   }
   var tierBtns = Array.prototype.slice.call(box.querySelectorAll('.qty-tiers button'));
