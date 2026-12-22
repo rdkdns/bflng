@@ -44,7 +44,7 @@
         <p>Przykładowy raport jednej próbki gleby</p>
       </div>
     </div>
-    <p style="margin:18px 0 22px"><a class="btn btn-dark" href="/pl/#pricing" data-where="sample-top">Zamów analizę</a></p>
+    <p style="margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-dark" href="/pl/#pricing" data-where="sample-top">Zamów analizę</a><a class="btn btn-outline" href="#order" data-intent-link="report" data-where="sample-top-report">Proszę o przykładowy raport</a><a class="btn btn-outline" href="#order" data-intent-link="order" data-where="sample-top-order">Chcę zamówić analizę</a><a class="btn btn-outline" href="#order" data-intent-link="question" data-where="sample-top-question">Mam pytanie</a></p>
     <div class="gate" id="gate"><h2 class="gate-h">Zobacz pełny raport</h2><p>Po podaniu adresu e-mail cały raport otwiera się od razu: znalezieni naturalni wrogowie i rozkładacze, bakterie glebowe, poziom ryzyka każdego patogenu, to, co dodaje historia pola, i uzasadnienie każdego zalecenia.</p><form id="gate-form" novalidate><label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="160"></label><label>Imię i nazwisko (opcjonalnie)<input name="name" autocomplete="name" maxlength="120"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="consent"><input type="checkbox" name="consent" required><span>Zgadzam się, aby GNerdiX OÜ przechowywała mój adres e-mail oraz imię i nazwisko i kontaktowała się ze mną e-mailem w sprawie analizy gleby BioFiling: oferty, ceny i nowości. Mogę wycofać tę zgodę w każdej chwili, odpowiadając na dowolny e-mail lub pisząc na my@gnerdix.com. <a class="textlink" href="/pl/polityka-prywatnosci/" target="_blank" rel="noopener">Informacja o prywatności</a>. To jest tłumaczenie. Wersja angielska jest prawnie wiążąca.</span></label><button class="btn btn-dark" type="submit">Otwórz pełny raport</button></form><p class="gate-fail" hidden>Nie udało się automatycznie zapisać Państwa adresu. Prosimy wysłać go nam tym przyciskiem, abyśmy mogli się odezwać: <a class="btn btn-outline btn-sm" id="gate-mail" href="mailto:my@greenclinicglobal.com">Wyślij mój e-mail</a></p></div><div class="gated-body">
       <p class="small">Otwórz stronę, aby zobaczyć ją w pełnym rozmiarze</p><figure style="margin:0 0 20px"><a href="/sample-report/pl/page-1.webp" aria-label="Otwórz stronę 1 w pełnym rozmiarze"><img src="/sample-report/pl/page-1.webp" width="1653" height="2339" alt="Strona 1. Co żyje w glebie. Patogeny, antypatogeny i rozkładacze znalezione w próbce, każdy z liczbą kopii DNA w 1 kg gleby; indeks bioróżnorodności 4,52; grzyby do bakterii 1 : 2,2; zidentyfikowano 612 gatunków." style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px"></a></figure>
       <figure style="margin:0 0 20px"><a href="/sample-report/pl/page-2.webp" aria-label="Otwórz stronę 2 w pełnym rozmiarze"><img src="/sample-report/pl/page-2.webp" width="1653" height="2339" alt="Strona 2. Co to oznacza dla uprawy. Każdy patogen z zagrożonymi uprawami i skutkiem; bakterie glebowe na tle innych gleb; ostrzeżenie dla upraw; atak i obrona; poziom ryzyka; wniosek z danych." style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px" loading="lazy"></a></figure>
@@ -55,6 +55,63 @@
     </div><script>(function(){var K="bf_report_ok",d=document.documentElement,f=document.getElementById("gate-form");function open(){d.classList.remove("gated");try{localStorage.setItem(K,"1")}catch(e){}}try{if(localStorage.getItem(K)==="1")return}catch(e){}d.classList.add("gated");f.addEventListener("submit",function(ev){ev.preventDefault();var em=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){f.email.setAttribute("aria-invalid","true");f.email.focus();return}if(!f.consent.checked){f.consent.focus();return}if(f.website.value){open();return}var nm=f.name.value.trim(),b={intent:"report",stage:1,email:em,lang:d.lang,consent:true,message:"Sample report sign-up"+(nm?", name: "+nm:""),referrer:document.referrer};fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.ok}).catch(function(){return false}).then(function(ok){open();if(!ok){var p=document.querySelector(".gate-fail");p.hidden=false;document.getElementById("gate-mail").href="mailto:my@greenclinicglobal.com?subject="+encodeURIComponent("BioFiling przykładowy raport")+"&body="+encodeURIComponent("E-mail: "+em+(nm?"\nImię: "+nm:""))}try{navigator.sendBeacon&&navigator.sendBeacon("/api/e",JSON.stringify({step:ok?"form_ok":"form_fail",lang:d.lang,path:location.pathname,where:"report-gate"}))}catch(e){}})})})();</script>
     <p class="rep-foot">BioFiling Next jest usługą GreenClinic LifeScience. Wykrycie organizmu w glebie samo w sobie nie świadczy o aktywnej chorobie roślin. <a class="textlink" href="/pl/badanie-gleby-na-patogeny/">Badanie gleby na patogeny i Fusarium przed siewem</a></p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Poproś o przykładowy raport, ofertę lub odpowiedź.</h2>
+      <p class="band-p">Do rozpoczęcia wystarczy jeden adres. Na tym etapie nie ma płatności. Jak wykorzystujemy Twój adres: <a href="/pl/polityka-prywatnosci/">informacja o prywatności</a>.</p>
+      <ol class="order-next">
+        <li>Wysyłasz zapytanie.</li>
+        <li>Odpowiadamy e-mailem, przesyłając raport lub pisemną ofertę.</li>
+        <li>Potwierdzasz, wysyłasz próbki i otrzymujesz swój raport.</li>
+      </ol>
+      <p class="order-alt">Wolisz e-mail lub telefon? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Wysyłanie…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Zamów lub zapytaj</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Proszę o przykładowy raport</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Chcę zamówić analizę</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Mam pytanie</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Liczba próbek</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Kraj</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Uprawy (opcjonalnie)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Twoje pytanie</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Zgadzam się, aby GNerdiX OÜ przechowywała mój adres e-mail i kontaktowała się ze mną e-mailem w sprawie analizy gleby BioFiling: oferty, ceny i nowości. Mogę wycofać tę zgodę w każdej chwili, odpowiadając na dowolny e-mail lub pisząc na my@gnerdix.com. <a class="textlink" href="/pl/polityka-prywatnosci/" target="_blank" rel="noopener">Informacja o prywatności</a>. To jest tłumaczenie. Wersja angielska jest prawnie wiążąca.</span></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Proszę o raport</span><span class="l-order">Wyślij zapytanie</span><span class="l-question">Wyślij pytanie</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Twój program pocztowy otworzył się z wypełnionym zapytaniem. Wyślij tę wiadomość, aby zakończyć zgłoszenie. Jeśli nic się nie otworzyło, napisz na my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Nie udało się wysłać formularza. Napisz do nas e-mailem.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Napisz e-mail <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Dziękujemy. Oto raport.</h3><p>Pełny przykładowy raport możesz otworzyć już teraz. Napiszemy też na podany adres.</p></div>
+        <div class="unsent-only order-fail"><p>Nie udało się wysłać formularza. Napisz do nas e-mailem.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Napisz e-mail <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/pl/" target="_blank" rel="noopener">Zobacz, jak będzie wyglądał Twój raport <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Chcesz ofertę dla swoich pól?</h4>
+          <div class="field-row">
+            <label class="field"><span>Liczba próbek</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Kraj</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Uprawy (opcjonalnie)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Poproś o ofertę</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Dziękujemy. Wyślemy pisemną ofertę.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Dziękujemy. Twoje zapytanie dotarło.</h3><p>Odpowiemy na podany adres w ciągu jednego dnia roboczego.</p>
+        <ol class="done-next"><li>W ciągu jednego dnia roboczego odpowiadamy raportem lub pisemną ofertą.</li><li>Potwierdzasz, wysyłasz próbki i otrzymujesz swój raport.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Zapłać za zamówienie <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

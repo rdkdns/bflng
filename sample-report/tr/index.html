@@ -44,7 +44,7 @@
         <p>Bir toprak numunesinin örnek raporu</p>
       </div>
     </div>
-    <p style="margin:18px 0 22px"><a class="btn btn-dark" href="/#pricing" data-where="sample-top">Analiz sipariş et</a></p>
+    <p style="margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-dark" href="/#pricing" data-where="sample-top">Analiz sipariş et</a><a class="btn btn-outline" href="#order" data-intent-link="report" data-where="sample-top-report">Örnek raporu gönderin</a><a class="btn btn-outline" href="#order" data-intent-link="order" data-where="sample-top-order">Analiz sipariş etmek istiyorum</a><a class="btn btn-outline" href="#order" data-intent-link="question" data-where="sample-top-question">Bir sorum var</a></p>
     <div class="gate" id="gate"><h2 class="gate-h">Raporun tamamını görün</h2><p>E-posta adresinizi bırakın, raporun tamamı anında açılır: bulunan doğal düşmanlar ve ayrıştırıcılar, toprak bakterileri, her patojenin risk düzeyi, tarla geçmişinizin eklediği bilgiler ve her önerinin gerekçesi.</p><form id="gate-form" novalidate><label>E-posta<input name="email" type="email" required autocomplete="email" maxlength="160"></label><label>Ad (isteğe bağlı)<input name="name" autocomplete="name" maxlength="120"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="consent"><input type="checkbox" name="consent" required><span>GNerdiX OÜ’nün e-posta adresimi ve adımı saklamasını ve BioFiling toprak analizi hakkında bana e-postayla ulaşmasını kabul ediyorum: teklifler, fiyatlar ve haberler. Bu onayı istediğim zaman herhangi bir e-postaya yanıt vererek veya my@gnerdix.com adresine yazarak geri alabilirim. <a class="textlink" href="/privacy/" target="_blank" rel="noopener">Gizlilik bildirimi (İngilizce)</a></span></label><button class="btn btn-dark" type="submit">Raporun tamamını aç</button></form><p class="gate-fail" hidden>E-posta adresiniz otomatik olarak kaydedilemedi. Size ulaşabilmemiz için bu düğmeyle bize gönderin: <a class="btn btn-outline btn-sm" id="gate-mail" href="mailto:my@greenclinicglobal.com">E-postamı gönder</a></p></div><div class="gated-body">
       <p class="small">Tam boyutta görmek için bir sayfayı açın</p><figure style="margin:0 0 20px"><a href="/sample-report/tr/page-1.webp" aria-label="Sayfayı tam boyutta aç: 1"><img src="/sample-report/tr/page-1.webp" width="1653" height="2339" alt="Sayfa 1. Toprağınızda ne yaşıyor. Numunede bulunan patojenler, doğal düşmanlar ve ayrıştırıcılar, her biri 1 kg topraktaki DNA kopyası sayısıyla; biyoçeşitlilik indeksi 4,52; mantar : bakteri 1 : 2,2; 612 tür tespit edildi." style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px"></a></figure>
       <figure style="margin:0 0 20px"><a href="/sample-report/tr/page-2.webp" aria-label="Sayfayı tam boyutta aç: 2"><img src="/sample-report/tr/page-2.webp" width="1653" height="2339" alt="Sayfa 2. Ürününüz için anlamı. Her patojen, risk altındaki ürünler ve etkisiyle; bakterilerin diğer topraklarla karşılaştırması; ürün uyarısı; saldırı ve savunma; risk düzeyi; veriden sonuç." style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px" loading="lazy"></a></figure>
@@ -55,6 +55,63 @@
     </div><script>(function(){var K="bf_report_ok",d=document.documentElement,f=document.getElementById("gate-form");function open(){d.classList.remove("gated");try{localStorage.setItem(K,"1")}catch(e){}}try{if(localStorage.getItem(K)==="1")return}catch(e){}d.classList.add("gated");f.addEventListener("submit",function(ev){ev.preventDefault();var em=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){f.email.setAttribute("aria-invalid","true");f.email.focus();return}if(!f.consent.checked){f.consent.focus();return}if(f.website.value){open();return}var nm=f.name.value.trim(),b={intent:"report",stage:1,email:em,lang:d.lang,consent:true,message:"Sample report sign-up"+(nm?", name: "+nm:""),referrer:document.referrer};fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.ok}).catch(function(){return false}).then(function(ok){open();if(!ok){var p=document.querySelector(".gate-fail");p.hidden=false;document.getElementById("gate-mail").href="mailto:my@greenclinicglobal.com?subject="+encodeURIComponent("BioFiling örnek rapor")+"&body="+encodeURIComponent("E-posta: "+em+(nm?"\nAd: "+nm:""))}try{navigator.sendBeacon&&navigator.sendBeacon("/api/e",JSON.stringify({step:ok?"form_ok":"form_fail",lang:d.lang,path:location.pathname,where:"report-gate"}))}catch(e){}})})})();</script>
     <p class="rep-foot">BioFiling Next, GreenClinic LifeScience tarafından sunulan bir hizmettir. Toprakta bir organizmanın tespit edilmesi tek başına aktif bir bitki hastalığını kanıtlamaz.</p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Örnek raporu, teklifi veya yanıtı alın.</h2>
+      <p class="band-p">Başlamak için bir e-posta adresi yeterli. Bu adımda ödeme yok. E-postanızı nasıl kullandığımız: <a href="/privacy/">gizlilik bildirimi (İngilizce)</a>.</p>
+      <ol class="order-next">
+        <li>Talebinizi gönderirsiniz.</li>
+        <li>Size raporu veya yazılı teklifi e-postayla göndeririz.</li>
+        <li>Onaylarsınız, numuneleri gönderirsiniz ve raporunuzu alırsınız.</li>
+      </ol>
+      <p class="order-alt">E-posta veya telefonu mu tercih edersiniz? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Gönderiliyor…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Sipariş verin veya sorun</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Örnek raporu gönderin</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Analiz sipariş etmek istiyorum</span></label>
+          <label><input type="radio" name="intent" value="question"><span>Bir sorum var</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Numune sayısı</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Ülke</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Ürünler (isteğe bağlı)</span><input name="crop" type="text"></label>
+        <label class="field"><span>E-posta</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Sorunuz</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>GNerdiX OÜ’nün e-posta adresimi saklamasını ve BioFiling toprak analizi hakkında bana e-postayla ulaşmasını kabul ediyorum: teklifler, fiyatlar ve haberler. Bu onayı istediğim zaman herhangi bir e-postaya yanıt vererek veya my@gnerdix.com adresine yazarak geri alabilirim. <a class="textlink" href="/privacy/" target="_blank" rel="noopener">Gizlilik bildirimi (İngilizce)</a></span></label>
+        <label class="hp" aria-hidden="true">Web sitesi <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Raporu gönderin</span><span class="l-order">Talebi gönder</span><span class="l-question">Soruyu gönder</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>E-posta programınız talep doldurulmuş olarak açıldı. Tamamlamak için o e-postayı gönderin. Açılmadıysa my@greenclinicglobal.com adresine yazın.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Form gönderilemedi. Lütfen bize e-posta yazın.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">E-posta yazın <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Teşekkürler. Rapor burada.</h3><p>Örnek raporun tamamını şimdi açabilirsiniz. Adresinize de yazacağız.</p></div>
+        <div class="unsent-only order-fail"><p>Form gönderilemedi. Lütfen bize e-posta yazın.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">E-posta yazın <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/tr/" target="_blank" rel="noopener">Raporunuzun nasıl görüneceğini görün <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Tarlalarınız için teklif ister misiniz?</h4>
+          <div class="field-row">
+            <label class="field"><span>Numune sayısı</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Ülke</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Ürünler (isteğe bağlı)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Teklif isteyin</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Teşekkürler. Yazılı teklif göndereceğiz.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Teşekkürler. Talebiniz ulaştı.</h3><p>Verdiğiniz adrese bir iş günü içinde yanıt veririz.</p>
+        <ol class="done-next"><li>Bir iş günü içinde raporla veya yazılı teklifle yanıt veririz.</li><li>Onaylarsınız, numuneleri gönderirsiniz ve raporunuzu alırsınız.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Siparişi ödeyin <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">

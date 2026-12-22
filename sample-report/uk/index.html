@@ -44,7 +44,7 @@
         <p>Зразок звіту: один зразок ґрунту</p>
       </div>
     </div>
-    <p style="margin:18px 0 22px"><a class="btn btn-dark" href="/uk/#pricing" data-where="sample-top">Замовити аналіз</a></p>
+    <p style="margin:18px 0 22px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-dark" href="/uk/#pricing" data-where="sample-top">Замовити аналіз</a><a class="btn btn-outline" href="#order" data-intent-link="report" data-where="sample-top-report">Надішліть мені зразок звіту</a><a class="btn btn-outline" href="#order" data-intent-link="order" data-where="sample-top-order">Хочу замовити аналіз</a><a class="btn btn-outline" href="#order" data-intent-link="question" data-where="sample-top-question">У мене є запитання</a></p>
     <div class="gate" id="gate"><h2 class="gate-h">Відкрийте повний звіт</h2><p>Залиште email, і повний звіт відкриється одразу: знайдені природні вороги та деструктори, бактерії ґрунту, рівень ризику кожного патогена, що додає історія вашого поля та підстави кожної рекомендації.</p><form id="gate-form" novalidate><label>Email<input name="email" type="email" required autocomplete="email" maxlength="160"></label><label>Ім’я (необов’язково)<input name="name" autocomplete="name" maxlength="120"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="consent"><input type="checkbox" name="consent" required><span>Я погоджуюся, що GNerdiX OÜ зберігає мій email та ім’я і звертається до мене електронною поштою щодо аналізу ґрунту BioFiling: пропозиції, ціни та новини. Я можу відкликати цю згоду будь-коли, відповівши на будь-який лист або написавши на my@gnerdix.com. <a class="textlink" href="/uk/polityka-konfidentsiinosti/" target="_blank" rel="noopener">Повідомлення про конфіденційність</a>. Це переклад. Англійська версія є юридично обов’язковою.</span></label><button class="btn btn-dark" type="submit">Відкрити повний звіт</button></form><p class="gate-fail" hidden>Не вдалося автоматично зберегти ваш email. Надішліть його нам цією кнопкою, щоб ми могли зв’язатися: <a class="btn btn-outline btn-sm" id="gate-mail" href="mailto:my@greenclinicglobal.com">Надіслати мій email</a></p></div><div class="gated-body">
       <p class="small">Відкрийте сторінку, щоб побачити її в повному розмірі</p><figure style="margin:0 0 20px"><a href="/sample-report/uk/page-1.webp" aria-label="Відкрити сторінку 1 в повному розмірі"><img src="/sample-report/uk/page-1.webp" width="1653" height="2339" alt="Сторінка 1. Що живе у вашому ґрунті. Патогени, антипатогени та деструктори, знайдені у зразку, кожен із кількістю копій ДНК на 1 кг ґрунту; індекс біорізноманіття 4,52; гриби до бактерій 1 : 2,2; ідентифіковано 612 видів." style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px"></a></figure>
       <figure style="margin:0 0 20px"><a href="/sample-report/uk/page-2.webp" aria-label="Відкрити сторінку 2 в повному розмірі"><img src="/sample-report/uk/page-2.webp" width="1653" height="2339" alt="Сторінка 2. Що це означає для вашої культури. Кожен патоген із культурами під ризиком і впливом; бактерії ґрунту порівняно з іншими ґрунтами; попередження щодо культур; напад і захист; рівень ризику; висновок із даних." style="display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px" loading="lazy"></a></figure>
@@ -55,6 +55,63 @@
     </div><script>(function(){var K="bf_report_ok",d=document.documentElement,f=document.getElementById("gate-form");function open(){d.classList.remove("gated");try{localStorage.setItem(K,"1")}catch(e){}}try{if(localStorage.getItem(K)==="1")return}catch(e){}d.classList.add("gated");f.addEventListener("submit",function(ev){ev.preventDefault();var em=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){f.email.setAttribute("aria-invalid","true");f.email.focus();return}if(!f.consent.checked){f.consent.focus();return}if(f.website.value){open();return}var nm=f.name.value.trim(),b={intent:"report",stage:1,email:em,lang:d.lang,consent:true,message:"Sample report sign-up"+(nm?", name: "+nm:""),referrer:document.referrer};fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.ok}).catch(function(){return false}).then(function(ok){open();if(!ok){var p=document.querySelector(".gate-fail");p.hidden=false;document.getElementById("gate-mail").href="mailto:my@greenclinicglobal.com?subject="+encodeURIComponent("BioFiling sample report")+"&body="+encodeURIComponent("Email: "+em+(nm?"\nName: "+nm:""))}try{navigator.sendBeacon&&navigator.sendBeacon("/api/e",JSON.stringify({step:ok?"form_ok":"form_fail",lang:d.lang,path:location.pathname,where:"report-gate"}))}catch(e){}})})})();</script>
     <p class="rep-foot">BioFiling Next — сервіс GreenClinic LifeScience. Виявлення організму в ґрунті саме по собі не доводить наявності активної хвороби рослин. <a class="textlink" href="/uk/analiz-gruntu-na-patogeny/">Як читати результат аналізу ґрунту на патогени</a></p>
   </div>
+<section class="band band-paper" id="order">
+  <div class="wrap order-grid">
+    <div class="order-lead">
+      <h2 class="band-h">Отримайте зразок звіту, пропозицію або відповідь.</h2>
+      <p class="band-p">Для початку достатньо однієї адреси. На цьому етапі оплати немає. Як ми використовуємо вашу адресу: <a href="/uk/polityka-konfidentsiinosti/">повідомлення про конфіденційність</a>.</p>
+      <ol class="order-next">
+        <li>Ви надсилаєте запит.</li>
+        <li>Ми відповідаємо електронною поштою зі звітом або письмовою пропозицією.</li>
+        <li>Ви підтверджуєте, надсилаєте зразки й отримуєте свій звіт.</li>
+      </ol>
+      <p class="order-alt">Зручніше електронною поштою чи телефоном? <a class="textlink" href="mailto:my@greenclinicglobal.com?subject=Question%20about%20BioFiling">my@greenclinicglobal.com</a> · <a class="textlink" href="tel:+48600635929">+48 600 635 929</a></p>
+    </div>
+    <div class="sheet order-sheet">
+      <form id="order-form" data-send="api" data-intent="report" data-sending="Надсилання…" novalidate>
+        <fieldset class="intent">
+          <legend class="sr-only">Замовити або запитати</legend>
+          <label><input type="radio" name="intent" value="report" checked><span>Надішліть мені зразок звіту</span></label>
+          <label><input type="radio" name="intent" value="order"><span>Хочу замовити аналіз</span></label>
+          <label><input type="radio" name="intent" value="question"><span>У мене є запитання</span></label>
+        </fieldset>
+        <div class="field-row f-order">
+          <label class="field"><span>Кількість зразків</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric" value="6"></label>
+          <label class="field"><span>Країна</span><input name="country" type="text" autocomplete="country-name" data-req="order"></label>
+        </div>
+        <label class="field f-order"><span>Культури (необов’язково)</span><input name="crop" type="text"></label>
+        <label class="field"><span>Електронна пошта</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field f-question"><span>Ваше запитання</span><textarea name="message" rows="3" data-req="question"></textarea></label>
+        <label class="consent f-report"><input type="checkbox" name="report_consent" data-req="report"><span>Я погоджуюся, що GNerdiX OÜ зберігає мій email і звертається до мене електронною поштою щодо аналізу ґрунту BioFiling: пропозиції, ціни та новини. Я можу відкликати цю згоду будь-коли, відповівши на будь-який лист або написавши на my@gnerdix.com. <a class="textlink" href="/uk/polityka-konfidentsiinosti/" target="_blank" rel="noopener">Повідомлення про конфіденційність</a>. Це переклад. Англійська версія є юридично обов’язковою.</span></label>
+        <label class="hp" aria-hidden="true">Вебсайт <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-dark btn-block" type="submit"><span class="l-report">Надішліть мені звіт</span><span class="l-order">Надіслати запит</span><span class="l-question">Надіслати запитання</span></button>
+        <p id="order-mail-opened" class="order-fail" role="status" hidden>Ваша поштова програма відкрилася із заповненим запитом. Надішліть цей лист, щоб завершити запит. Якщо нічого не відкрилося, напишіть на my@greenclinicglobal.com.</p>
+        <div id="order-fail" class="order-fail" role="alert" hidden><p>Форму не вдалося надіслати. Напишіть нам електронною поштою.</p><a id="order-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Написати листа <span aria-hidden="true">↗</span></a></div>
+      </form>
+
+      <div id="done-report" class="order-done" role="status" hidden>
+        <div class="sent-only"><h3>Дякуємо. Ось звіт.</h3><p>Повний зразок звіту можна відкрити вже зараз. Ми також напишемо на вашу адресу.</p></div>
+        <div class="unsent-only order-fail"><p>Форму не вдалося надіслати. Напишіть нам електронною поштою.</p><a id="report-mail" class="btn btn-outline" href="mailto:my@greenclinicglobal.com?subject=BioFiling%20order%20request&amp;body=Number%20of%20samples%3A%0ACountry%3A%0ACrop(s)%3A%0A">Написати листа <span aria-hidden="true">↗</span></a></div>
+        <a class="btn btn-dark btn-block extract-open" href="/sample-report/uk/" target="_blank" rel="noopener">Подивіться, який вигляд матиме ваш звіт <span aria-hidden="true">↗</span></a>
+        <form id="step2-form" class="step2" novalidate>
+          <h4>Потрібна пропозиція для ваших полів?</h4>
+          <div class="field-row">
+            <label class="field"><span>Кількість зразків</span><input name="samples" type="number" min="1" max="100000" inputmode="numeric"></label>
+            <label class="field"><span>Країна</span><input name="country" type="text" autocomplete="country-name"></label>
+          </div>
+          <label class="field"><span>Культури (необов’язково)</span><input name="crop" type="text"></label>
+          <button class="btn btn-dark btn-block" type="submit">Запитати пропозицію</button>
+        </form>
+        <p id="step2-done" class="step2-done" hidden>Дякуємо. Ми надішлемо письмову пропозицію.</p>
+      </div>
+      <div id="done-order" class="order-done" role="status" hidden>
+        <h3>Дякуємо. Ваш запит отримано.</h3><p>Ми відповімо на вказану вами адресу протягом одного робочого дня.</p>
+        <ol class="done-next"><li>Протягом одного робочого дня ми відповідаємо звітом або письмовою пропозицією.</li><li>Ви підтверджуєте, надсилаєте зразки й отримуєте свій звіт.</li></ol>
+        <a id="order-pay" class="btn btn-dark" href="#" hidden>Оплатити замовлення <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-main">
