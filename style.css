@@ -729,12 +729,13 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 .rep-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}
 .rep-actions .btn{padding:8px 12px;font-size:15px;min-height:56px;text-wrap:balance}
 @media(max-width:899px){.rep-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rep-actions .btn{font-size:14px;padding:8px 10px;overflow-wrap:anywhere}}
-/* Footer: region pages by country, A to Z (Denis Radiuk, 22 Dec 2026) */
-.foot-regions{padding:24px 0;border-bottom:1px solid rgba(255,255,255,.18);display:grid;gap:22px}
-.foot-regions h4{color:#fff;font-size:15px;font-weight:700;letter-spacing:0;margin:0 0 8px}
-.foot-regions p{margin:0;columns:5;column-gap:24px}
-.foot-regions a{display:block;break-inside:avoid;padding:5px 0;font-size:14px;line-height:1.3;color:#fff;text-decoration:none;overflow-wrap:anywhere}
-.foot-regions a:hover{text-decoration:underline}
-.foot-regions a span{display:block;font-size:13px;color:rgba(255,255,255,.7)}
-@media(max-width:1023px){.foot-regions p{columns:3}}
-@media(max-width:699px){.foot-regions p{columns:2;column-gap:16px}}
+/* Footer: one closed row per country whose own page is not open yet (site scheme; Denis Radiuk, 22 Dec 2026) */
+.foot-regions{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);display:flex;flex-wrap:wrap;gap:0 28px}
+.foot-reg{border:0}.foot-reg[open]{flex-basis:100%}
+.foot-reg summary{cursor:pointer;min-height:32px;padding:6px 0;font-size:14px;font-weight:700;color:#fff}
+.foot-reg p{margin:4px 0 10px;columns:5;column-gap:24px}
+.foot-reg a{display:block;break-inside:avoid;padding:4px 0;font-size:14px;line-height:1.3;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.foot-reg a:hover{text-decoration:underline}
+.foot-reg a span{color:rgba(255,255,255,.7);font-size:13px}
+@media(max-width:1023px){.foot-reg p{columns:3}}
+@media(max-width:699px){.foot-reg p{columns:2;column-gap:16px}}
