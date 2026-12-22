@@ -4,7 +4,7 @@
 // hash of address and browser that is computed for the request and never stored: no cookie, nothing kept.
 import { B } from './_home_b.js';
 
-const SPLIT = 0.5;
+const SPLIT = 0;
 
 // Holiday banner: taken out of both versions, for everyone, from 10 January 2027.
 const HOLIDAY_END = 1799539200000;
