@@ -742,3 +742,6 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 /* Report section: card of what the report covers, with the link to the full sample report (Denis Radiuk, 22 Dec 2026) */
 .rep-cover{display:flex;justify-content:center;align-items:flex-start;padding:18px 0 28px}
 .rep-cover .hb-card{transform:rotate(-2deg);border:1px solid var(--line)}
+
+/* skip link: visible only on keyboard focus */
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:10000;background:#fff;color:#14372a;padding:10px 14px;border-radius:8px;font-weight:700;outline:3px solid #14372a}
