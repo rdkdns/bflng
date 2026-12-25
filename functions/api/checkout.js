@@ -14,6 +14,7 @@ const PRICE = {
   t1: 'price_1UmuWxGuE4bZKosgmZnrb3r3', // 1 to 3 samples, EUR 189 per sample, before VAT (VAT added on top, 15 Dec 2026)
   t2: 'price_1UmuWxGuE4bZKosgwJtgAtfF', // 4 or 5 samples, EUR 179 per sample
   t3: 'price_1UmuWyGuE4bZKosgATFDUU8C', // 6 or more samples, EUR 169 per sample
+  t4: 'price_1Uqgy9GuE4bZKosgvGnG7pTT', // 96 samples in one order, and every further 96: EUR 149 per sample, before VAT (Denis Radiuk, 25 Dec 2026)
 };
 
 // The Payment Links the page used before (same table as in site.js): index = number of samples, MORE = 11 and above.
@@ -69,7 +70,10 @@ export async function onRequestGet({ request, env }) {
   const code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 40);
   const v = /^[ab]$/.test(q.get('v') || '') ? '_' + q.get('v') : ''; // home page version of the A/B test
   const ref = 'bf_' + lang + '_' + n + v;
-  const fallback = 'https://buy.stripe.com/' + (n <= 10 ? LINK[n] : MORE) + '?client_reference_id=' + ref;
+  const big = n % 96 === 0; // 96, 192, 288 ... samples
+  // The Payment Links know only the three prices, so if Stripe does not answer, a big order goes to the request form instead of being charged EUR 169.
+  const fallback = big ? SITE + (lang === 'en' ? '/' : '/' + lang + '/') + '#order'
+    : 'https://buy.stripe.com/' + (n <= 10 ? LINK[n] : MORE) + '?client_reference_id=' + ref;
 
   if (!env.STRIPE_CHECKOUT_KEY) return redirect(fallback, 302, 'payment-link:no-key');
 
@@ -77,14 +81,17 @@ export async function onRequestGet({ request, env }) {
     const p = new URLSearchParams();
     p.set('mode', 'payment');
     p.set('locale', STRIPE_LOCALE[lang] || 'auto');
-    p.set('line_items[0][price]', n <= 3 ? PRICE.t1 : n <= 5 ? PRICE.t2 : PRICE.t3);
+    p.set('line_items[0][price]', big ? PRICE.t4 : n <= 3 ? PRICE.t1 : n <= 5 ? PRICE.t2 : PRICE.t3);
     p.set('line_items[0][quantity]', String(n));
     // Anhelina Lavreniuk, 7 Dec 2026: the buyer can still change the number of samples on the Stripe page until Pay.
     // Stripe keeps one unit price per line (tiered prices exist only for subscriptions), so the change stays inside the
     // price step: 1-3 at EUR 189, 4-5 at EUR 179, 6 and more at EUR 169.
-    p.set('line_items[0][adjustable_quantity][enabled]', 'true');
-    p.set('line_items[0][adjustable_quantity][minimum]', n <= 3 ? '1' : n <= 5 ? '4' : '6');
-    p.set('line_items[0][adjustable_quantity][maximum]', n <= 3 ? '3' : n <= 5 ? '5' : '999');
+    // From 96 samples the number is fixed on the Stripe page: 96 costs EUR 149 per sample, so it must not be reached at EUR 169 or left at EUR 149.
+    if (n < 96) {
+      p.set('line_items[0][adjustable_quantity][enabled]', 'true');
+      p.set('line_items[0][adjustable_quantity][minimum]', n <= 3 ? '1' : n <= 5 ? '4' : '6');
+      p.set('line_items[0][adjustable_quantity][maximum]', n <= 3 ? '3' : n <= 5 ? '5' : '95');
+    }
     p.set('adaptive_pricing[enabled]', 'false'); // euro only, no converted currency, no conversion fee for the buyer
     p.set('automatic_tax[enabled]', 'true');
     p.set('tax_id_collection[enabled]', 'true');

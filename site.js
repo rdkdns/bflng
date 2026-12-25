@@ -377,7 +377,8 @@
   var testCode = ((location.search.match(/[?&]code=([A-Za-z0-9_-]{4,40})/) || [])[1] || '');
   function update() {
     var n = Math.max(1, Math.min(999, parseInt(input.value, 10) || 1));
-    var unit = n <= 3 ? 189 : n <= 5 ? 179 : 169, tier = n <= 3 ? 'tier1' : n <= 5 ? 'tier2' : 'tier3';
+    var big = n % 96 === 0; // 96 samples in one order, and every further 96: EUR 149 (Denis Radiuk, 25 Dec 2026)
+    var unit = big ? 149 : n <= 3 ? 189 : n <= 5 ? 179 : 169, tier = big ? 'big96' : n <= 3 ? 'tier1' : n <= 5 ? 'tier2' : 'tier3';
     out.textContent = n + ' × €' + unit + ' = €' + (unit * n).toLocaleString('en-US');
     if (note) { note.hidden = useApi || n <= 10; note.textContent = (!useApi && n > 10) ? more.replace('{n}', n) : ''; }
     // Euro-only checkout (6 Dec 2026): on the live site the button opens /api/checkout, which shows the price in euro only and,
@@ -385,7 +386,7 @@
     pay.href = useApi ? '/api/checkout?n=' + n + '&lang=' + encodeURIComponent(refLang) + (document.body.getAttribute('data-variant') ? '&v=b' : (/^\/(?:[a-z]{2}\/)?$/.test(location.pathname) ? '&v=a' : '')) + (testCode ? '&code=' + encodeURIComponent(testCode) : '')
                       : withRef('https://buy.stripe.com/' + (n <= 10 ? L[n] : MORE), n);
     pay.setAttribute('data-tier', tier);
-    var idx = n <= 3 ? 2 : n <= 5 ? 1 : 0; // 169 first since 22 Dec 2026
+    var idx = big ? -1 : n <= 3 ? 2 : n <= 5 ? 1 : 0; // 169 first since 22 Dec 2026
     // The price table keeps the main price, 169, highlighted (Denis Radiuk, 22 Dec 2026); the chosen step shows in the order box.
     tierBtns.forEach(function (b, i) { b.classList.toggle('on', i === idx); b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
   }
