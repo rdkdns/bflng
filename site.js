@@ -223,6 +223,8 @@
   document.querySelectorAll('[data-intent-link]').forEach(function (a) {
     a.addEventListener('click', function () {
       setIntent(a.getAttribute('data-intent-link'));
+      // 24 Dec 2026: the big-order buttons bring their number of samples into the form.
+      if (a.hasAttribute('data-samples') && form.elements.samples) form.elements.samples.value = a.getAttribute('data-samples');
       track('cta_click', a.getAttribute('data-where') || '');
     });
   });
