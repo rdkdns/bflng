@@ -745,3 +745,15 @@ a[href^="mailto:"],a[href^="tel:"]{display:inline-block;min-height:24px;padding-
 
 /* skip link: visible only on keyboard focus */
 .skip{position:absolute;left:-9999px;top:0}.skip:focus{left:8px;top:8px;z-index:10000;background:#fff;color:#14372a;padding:10px 14px;border-radius:8px;font-weight:700;outline:3px solid #14372a}
+
+/* Round badge: 96 samples, EUR 149 per sample (Denis Radiuk, 26 Dec 2026). Twice on each home page. --k: text size per language. */
+.b96{--k:1;--s:1;float:right;shape-outside:circle(50%);width:calc(132px*var(--s));height:calc(132px*var(--s));box-sizing:border-box;padding:8px;border-radius:50%;background:var(--lime,#c5f16a);color:#14372a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 11px/1.15 Inter,system-ui,sans-serif;letter-spacing:0;transform:rotate(7deg);margin:2px 0 8px 14px;box-shadow:0 6px 18px rgba(0,0,0,.4);text-decoration:none;text-shadow:none;border:2px solid #fff;hyphens:none;overflow-wrap:normal}
+.b96 small{font-size:calc(10px*var(--k)*var(--s));font-weight:800;white-space:nowrap}
+.b96 span{font-weight:600;font-size:calc(11.5px*var(--k)*var(--s));white-space:nowrap}
+.b96 b{font-size:calc(23px*var(--kb,var(--k))*var(--s));line-height:1.15;font-weight:800;white-space:nowrap}
+.b96 i{font-style:normal;font-weight:600;font-size:calc(10.5px*var(--k)*var(--s));white-space:nowrap}
+.b96.b96-dk{background:#14372a;color:#fff;border-color:var(--lime,#c5f16a)}
+.b96.b96-dk b{color:var(--lime,#c5f16a)}
+.b96:hover,.b96:focus-visible{transform:rotate(0)}
+@media(max-width:359px){.b96{--s:.9;margin-left:10px}}
+@media print{.b96{display:none}}
