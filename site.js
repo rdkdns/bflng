@@ -5,7 +5,7 @@
    Optional analytics cookies require consent. Safe on pages that have no form. */
 (function () {
   var lang = document.documentElement.lang || 'en';
-  var GA_ID = 'G-7Y63K9LB4L';
+  var GA_ID = 'G-RYTN13SX6N';
 
   // Consent window (Denis Radiuk, 25 Dec 2026: "full curtain ... not only analytics alone"), layout of corridortozero.eu.
   // Nothing from Google is loaded, and no Google cookie is set, before the visitor agrees.
